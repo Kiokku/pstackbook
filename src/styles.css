@@ -820,6 +820,12 @@ dialog::backdrop {
   color: var(--ink);
 }
 
+.author-copy a,
+.source-meta-card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .arch-block,
 .models-block,
 .routes-block {

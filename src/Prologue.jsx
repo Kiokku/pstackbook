@@ -164,7 +164,7 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
             <p>
               <code>pstack</code> 的名字既双关 Garry Tan 的 <code>gstack</code>，又自嘲是“土豆袋（potato sack）”。
               最早只是因为 Lauren 受够了在 Chrome DevTools 和 AI 之间反复搬运截图，干脆写出了第一个验证技能 <code>/control-glass</code>。
-              在回复《感知之书》原技能作者 Emil Kowalski 的推文里，她写道：<strong>“我们的工作不只是写软件，更是造出能写软件的机器，但前提是审证据，而不是逐行审代码（Review Proof, Not Code）。”</strong>
+              在回复<a href="https://kiokku.github.io/ui-motion-book/" target="_blank" rel="noreferrer">《感知之书》</a>原技能作者 Emil Kowalski 的推文里，她写道：<strong>“我们的工作不只是写软件，更是造出能写软件的机器，但前提是审证据，而不是逐行审代码（Review Proof, Not Code）。”</strong>
             </p>
           </div>
         </div>

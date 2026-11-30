@@ -549,7 +549,7 @@ export function SourcesView() {
           <ul>
             <li><strong>Kubai Icons</strong>（<a href="https://icons.kubai.design/" target="_blank" rel="noreferrer">icons.kubai.design <ExternalLink size={12} /></a>）：MIT License，用于本书的线性图标。</li>
             <li><strong>Manrope Variable</strong>：SIL Open Font License (OFL)，本地打包并内嵌于离线 HTML。</li>
-            <li><strong>阅读结构致谢</strong>：阅读布局和离线导出参考了 <code>Kiokku/ui-motion-book</code>（《感知之书》），结合 pstack 的多目录结构，改用暖薯色配色，并补上了速查图谱和多文件原文抽屉。</li>
+            <li><strong>阅读结构致谢</strong>：阅读布局和离线导出参考了 <a href="https://github.com/Kiokku/ui-motion-book" target="_blank" rel="noreferrer"><code>Kiokku/ui-motion-book</code> <ExternalLink size={12} /></a>（<a href="https://kiokku.github.io/ui-motion-book/" target="_blank" rel="noreferrer">《感知之书》在线版 <ExternalLink size={12} /></a>），结合 pstack 的多目录结构，改用暖薯色配色，并补上了速查图谱和多文件原文抽屉。</li>
           </ul>
         </div>
       </div>

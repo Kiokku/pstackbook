@@ -19,7 +19,16 @@ html = html.replace(/\.?\/fonts\/Manrope-Variable\.ttf/g, fontDataUri);
 css = css.replace(/\.?\/fonts\/Manrope-Variable\.ttf/g, fontDataUri);
 
 const logoB64 = (await readFile('public/pstack-logo.png')).toString('base64');
-js = js.replace(/\.?\/pstack-logo\.png/g, `data:image/png;base64,${logoB64}`);
+const logoDataUri = `data:image/png;base64,${logoB64}`;
+html = html.replace(/\.?\/pstack-logo\.png/g, logoDataUri);
+js = js.replace(/\.?\/pstack-logo\.png/g, logoDataUri);
+
+try {
+  const favB64 = (await readFile('public/favicon.svg')).toString('base64');
+  html = html.replace(/\.?\/favicon\.svg/g, `data:image/svg+xml;base64,${favB64}`);
+} catch {
+  // no favicon.svg
+}
 
 // Auto-inline all illustrations in public/illustrations/ so offline HTML stays 100% self-contained
 let illusCount = 0;
