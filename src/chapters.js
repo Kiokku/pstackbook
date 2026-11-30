@@ -1,0 +1,1317 @@
+//《后厨之艺 · pstack 交互式读本》章节内容数据
+// Phase 1：完整精读章节（01、04、08）+ 其余 9 章结构化速览与真实原文抽屉接入
+
+export const PARTS = [
+  { id: 'part-1', num: 'I', title: '建立心智模型', subtitle: '先把人机协作的底层账算清楚' },
+  { id: 'part-2', num: 'II', title: '日常主干工作流', subtitle: '先让单个 Agent 扎深，再谈并行' },
+  { id: 'part-3', num: 'III', title: '验证设施与过夜外环', subtitle: '装上手、眼和地图，解锁过夜循环' },
+  { id: 'part-4', num: 'IV', title: '驾驭与系统进化', subtitle: '一句话打方向盘，把习惯写进工具' },
+];
+
+export const CHAPTERS = [
+  // ===================== PART I =====================
+  {
+    id: 'ch01-kitchen-ladder',
+    num: '01',
+    partId: 'part-1',
+    status: 'full',
+    title: '米其林后厨与信任阶梯',
+    en: 'The Michelin Kitchen & Trust Ladder',
+    skillsTag: '核心哲学 · 总纲',
+    minutes: 18,
+    lead: '没有验证闭环就开并发，只会把返工放大二十倍。先搞清楚为什么“想快必先扎深”，再敲第一条命令。',
+    goal: '分清“软件工厂”和“米其林后厨”的差别，找准自己现在处在信任阶梯哪一级，也清楚往上爬一级缺什么工具。',
+    labId: 'trust-ladder',
+    illustration: {
+      src: './illustrations/01-kitchen-ladder.jpg',
+      alt: '米其林后厨 × 信任阶梯四阶段信息图',
+      kicker: '主题信息图 · 米其林后厨四阶段与信任阶梯',
+      caption: '从逐行微操、肉身代理，到造出验证工具、独立验收和抽样巡检：信任阶梯每一级都得靠工具垫脚，没法跳级。',
+      afterSectionIndex: 1,
+    },
+    execCard: {
+      when: '准备引入 pstack，或觉得“同时开好几个 Agent 反而更累、审 PR 审不过来”时。',
+      rules: [
+        '先让 1 个 Agent 靠真实证据自己跑通闭环，再考虑开 10 个并行（If you want to go fast, go deep first）。',
+        '人夹在浏览器和 AI 之间复制截图报错，就是最慢的那颗“三分钟鸡蛋”（Meat Proxy）。',
+        '信任阶梯不能跳级：敢不敢放手，不看对模型的主观感觉，看你手头的验证工具靠不靠谱。',
+      ],
+      prompt: '在开多路并发之前先自检：如果我现在离开屏幕两小时，这个 Agent 能自己跑应用、复现问题并拿出证据证明修好了吗？',
+      skills: ['README.md', 'docs/guide/07-overnight.md', 'principle-prove-it-works'],
+    },
+    sources: [
+      { label: 'README.md', path: 'README.md', anchors: ['if you want to go fast', 'fearless parallelism', 'why are there no planning'] },
+      { label: '07-overnight.md', path: 'docs/guide/07-overnight.md', anchors: ['Earn the trust before the loop', 'The overnight contract'] },
+      { label: 'prove-it-works', path: 'skills/principle-prove-it-works/SKILL.md', anchors: ['Prove It Works'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '为什么拒绝“软件工厂”，偏爱“米其林后厨”？',
+        badge: '作者访谈',
+        anchor: 'if you want to go fast',
+        paragraphs: [
+          '很多人第一次听说 Lauren Tan（@poteto），都是因为一个很夸张的数字：她在 SpaceX AI 做 Grok Bot 时，一个月往生产环境合入了 2,462 个 PR（访谈里常简称为 2,500 PR）。不少读者第一反应以为，这靠的是某种神奇提示词，让 20 个 AI 狂吐代码。',
+          '她在 pstack 的 README 开头直接泼了冷水：“我不想像一支由二十个垃圾代码写手（slop artists）组成的团队那样交付。没有质量的吞吐不是我的目标。想跑得快，必须先扎得深。”在 Matt Pocock 的长访谈里，她明确拒绝“软件工厂（Software Factory）”这个流行比喻，改用“米其林后厨（Michelin Kitchen）”。',
+          '工厂只管标准化走量，后厨却要同时保住出菜速度和品质。同样的食材，能糊弄成一顿饱饭，也能做成一道让人记住的菜。随着厨房变大，主厨不再亲自颠每一口锅，转而去设计备菜台、定标准、挑工具、抽检试菜，但端出去的每一盘菜，依然挂着主厨的名字。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '从家庭厨师到餐饮集团：人机协作的四阶段',
+        badge: '作者访谈',
+        anchor: 'fearless parallelism',
+        paragraphs: [
+          '在访谈里，Lauren 把自己用 Coding Agent 的经历比作厨师职业生涯的四个阶段。每一级都踩在前一级的地基上，跳级只会炸厨房。',
+          '第一阶段是家庭厨师：买菜、切菜、炒菜、洗碗全靠一个人。放到写代码上，就是只开一个 Agent，逐行盯着它改、替它点浏览器。第二阶段像一大家子挤进小厨房：人手多了，流程和摆放规范却没定，谁也找不到锅铲，互相绊脚。很多团队盲目开 5 个 Agent 同写一个仓库，最后互相冲突、重复造轮子、攒出一堆风格各异的补丁，就是这个状态。',
+          '第三阶段才算跨进主厨门槛：你不再亲自切菜，而是把环境搭好（Skill、CLI 验证工具、强类型、Lint 规则），让每个刚进厨房的 Agent 一眼就知道刀在哪、火候怎么看、出锅前要过哪几道检验。到了第四阶段“餐饮集团”，单个厨房已经能自己稳住出品，这时你才像 Gordon Ramsay 那样同时管几家店，在多个并行项目之间抽检品控。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '告别“肉身代理”：安迪·格鲁夫的三分钟鸡蛋',
+        badge: '作者长文',
+        anchor: 'Earn the trust before the loop',
+        paragraphs: [
+          'pstack 最初是从一次真实的性能救火里长出来的。Lauren 在长文《Loops You Can Trust》里回忆，她在 Cursor 排查 Agents Window（代号 glass）的 Electron 4GB 内存崩溃时，陷进了一个非常折磨人的循环：自己打开 Chrome DevTools 录火焰图和内存快照，截下来贴给 Agent，Agent 改一版，她再重编译、重操作、再截图。',
+          '她自嘲自己当时成了“Meat Proxy（肉身代理）”，活脱脱一根插在浏览器调试工具和大模型之间的人肉网线。',
+          '她借用了英特尔前 CEO 安迪·格鲁夫在《格鲁夫给经理人的第一课》里的早餐工厂比喻：一份包含烤吐司、咖啡和水煮蛋的早餐，出餐速度永远取决于最慢的那颗三分钟水煮蛋。把烤吐司机提速十倍，早餐一秒也不会早到。在 AI 编程里，写代码早就不是瓶颈了，验证才是那颗三分钟鸡蛋。',
+          '于是她停下修 Bug，花时间写了第一个项目验证技能 /control-glass，通过 CDP（Chrome DevTools Protocol）把截图、录屏、CPU Profile 和内存快照全部交给 Agent。从那一刻起，她不再当肉身代理，Agent 第一次有了手和眼，能自己改、自己测、对照指标一步步把问题解决掉。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '信任阶梯：信任工具，而不是盲信模型',
+        badge: '核心模型',
+        anchor: 'Prove It Works',
+        paragraphs: [
+          '“我说的信任，本质上是对自己所建工具的信任。”这句话贯穿了整个 pstack。沿着信任阶梯（Trust Ladder）一级级往上爬，靠的都不是“今天模型看着挺聪明，我胆子放大点”，而是你又造出了一件新工具，能让 Agent 交出可核验的证据。',
+          '一级是逐行微操；二级是意识到自己成了肉身代理；三级是造出项目验证技能，让单个 Agent 自己跑通验证；四级是用架构、强类型和 Lint 把环境修整到“顺手写出来的代码就是对的”，这才敢开多路并发；五级才是过夜运行和独立验证合入：让没写过这段代码的另一组 Agent 跑模糊测试，全绿后自动合入，你第二天早上看 Commit 记录和抽样代码就行。',
+          '这套阶梯有两个实际边界。一是停在低级的人很容易卡进死循环：因为不放心所以事事盯着，因为事事盯着所以抽不出时间造工具。二是你能爬多高，取决于任务本身好不好验证。软件工程和部分数学问题容易自动验真，但后果不可逆或难以自动化验收的决策，人类必须留在门禁前。',
+        ],
+      },
+    ],
+    table: {
+      caption: '信任阶梯五级演进对照（整理自 Matt Pocock 访谈与 pstack 官方指南）',
+      headers: ['阶梯', '当前状态', '人的角色', '升级到下一级必须造的工具'],
+      rows: [
+        ['1 级 · 逐行微操', '盯着 1 个 Agent 改每行代码，写一堆靠感觉的 Prompt', '监工', '记录重复失败模式，停止手写临时提示词'],
+        ['2 级 · 肉身代理', '人工在浏览器/终端与 AI 之间搬运报错、截图与 Profile', 'Meat Proxy', '写项目验证技能（CLI + Feature Map），把调试信号交给 Agent'],
+        ['3 级 · 单兵闭环', '1 个 Agent 能自己启动应用、复现、修改、验真并爬山优化', '单店厨师长', '把反复踩的坑改成类型、Lint 和架构边界（/correct）'],
+        ['4 级 · 无畏并行', '多 Worktree / 多云端 Agent 同步推进，坏代码会被环境拦住', '米其林主厨', '引入独立验证 Swarm（非作者验收）与决策日志'],
+        ['5 级 · 自动合入', '独立验证全绿后自动合入，早晨抽样巡检与修剪规则', '餐饮集团主理人', '接通外环（Grok Bot / Benny）自动收集业务上下文'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 Lauren 认为“团队盲目同时开 10 个 Coding Agent”反而会让交付变慢？',
+        hint: '从“三分钟鸡蛋瓶颈”和“审查负债”两个角度解释。',
+        answer: '代码生成速度不再是瓶颈，验证和人工审查才是那颗“三分钟鸡蛋”。如果单个 Agent 没法独立验证自己的改动，并发 10 个 Agent 只会把人工 QA 和 Diff 审查队列放大 10 倍；各路 Agent 在缺乏共享规则与隔离的仓库里还会互相踩踏，攒出越积越多的返工债。',
+      },
+      {
+        q: '如果你目前处于“2 级 · 肉身代理”（每天在浏览器 DevTools 和编辑器之间复制报错贴给 AI），下一步最该投入时间做什么？',
+        hint: '不是换更贵的模型，也不是写更长的 AGENTS.md。',
+        answer: '停下手工搬运，为项目写一个能启动真实应用、驱动操作并抓取控制台/截图/Trace 的验证 CLI（对应 pstack 的 /create-verification-skill）。只有把人眼看的调试信号直接交给 Agent，它才能自己修正问题。',
+      },
+      {
+        q: '“信任阶梯”有没有适用边界？什么场景不该升到第 5 级自动合入？',
+        hint: '思考两个条件：可验证性、可逆性。',
+        answer: '两个边界：① 很难用自动化验出好坏的任务（如开放式产品审美决策、没有明确真值标准的探索）；② 不可逆的高危操作（生产库删表、向外部客户发消息、强制推送共享分支）。pstack 明确规定不可逆写操作必须停下来等人类确认。',
+      },
+    ],
+    transfer: '打开你手头最常开发的仓库，对照上面的五级表诚实打分：你现在卡在第几级？写下你最近一周重复做了超过 3 次的“肉身代理”动作（例如手工点某个页面、手工查某个日志），这就是你最值得自动化成工具的第一个杠杆。',
+  },
+
+  {
+    id: 'ch02-gardener-pyramid',
+    num: '02',
+    partId: 'part-1',
+    status: 'full',
+    title: '代码库即记忆：园丁与纠错金字塔',
+    en: 'The Gardener & Poteto Pyramid',
+    skillsTag: '/correct · 6 条架构原则',
+    minutes: 16,
+    lead: 'AI 写烂代码往往不是模型笨，而是代码库土壤发霉。每拔一根杂草，就把它变成架构或 Lint 规则。',
+    goal: '掌握“园丁工作流”与纠错五层金字塔，学会用 /correct 把重复错误改成硬约束，而不是越写越长的 AGENTS.md。',
+    labId: 'gardener-pyramid',
+    illustration: {
+      src: './illustrations/05-gardener-pyramid.jpg',
+      alt: '园丁工作流 × 纠错金字塔信息图',
+      caption: '同类错出现两次就动手改“土壤”：按架构、强类型、Lint/CI 的最高结构层消灭它，别再往文档里堆警告。',
+    },
+    execCard: {
+      when: '发现不同会话的 Agent 反复犯同一类错误，或者 AGENTS.md 越写越长但 AI 依然视而不见时。',
+      rules: [
+        '纠错按杠杆排序：架构与数据结构 > 类型与编译器 > Lint/CI > Skill 文本 > 人工审查（ngmi）。',
+        '不要单次救火：先收集坏味道队列，同一类错出现两次再动手改“土壤”。',
+        '最好的规则写在代码里（Organic Architecture），让弱模型顺手写出的代码也天然合法。',
+      ],
+      prompt: '/correct scan our recent commits, reverts, and review comments. group repeated agent mistakes and fix each class at the highest structural level.',
+      skills: ['correct', 'principle-encode-lessons-in-structure', 'principle-model-the-domain', 'principle-type-system-discipline', 'principle-boundary-discipline'],
+    },
+    sources: [
+      { label: 'correct/SKILL.md', path: 'skills/correct/SKILL.md', anchors: ['Find the mistake classes', 'Eliminate it with architecture', 'Keep the rule table'] },
+      { label: 'encode-lessons', path: 'skills/principle-encode-lessons-in-structure/SKILL.md', anchors: ['Encode Lessons'] },
+      { label: 'type-system', path: 'skills/principle-type-system-discipline/SKILL.md', anchors: ['Type System'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '“All Code Is Slop”：Agent 会模仿你仓库里最近的坏样本',
+        badge: '作者演讲',
+        anchor: 'Find the mistake classes',
+        paragraphs: [
+          '在 2026 年 11 月的 AI Engineer 演讲《All Code Is Slop (Except Mine)》里，Lauren 指出了一个让很多团队头疼的现象：同一套模型，在一个仓库里写出的代码干净利落，换到另一个老仓库就满屏补丁和复制粘贴。问题大多不在模型，而在仓库本身。',
+          'pstack 的 /correct 开篇就写得很明白：默认把每一位贡献者都当成一个“只看过自己打开的那几个文件、照着最近的例子抄、走最短能编译路径”的 Agent。如果仓库里已经躺着三个手写的 isRecord 工具函数，或者到处贴着 eslint-disable，下一个进场的 Agent 就会顺理成章地写出第四个，再顺手复制一行 ignore 注释。',
+          '靠人工在 PR 里一次次留言“别这么写”，在月合上千个 PR 的节奏下根本守不住。Lauren 在 Organic Architecture 那条短帖里引用了“无限只拿键盘的猴子”的比喻：当并发写代码的速度拉起来之后，真正管用的规范只能长在代码结构里（the best rules are in your code），而不是写在没人必读的文档里。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '每个团队都需要一位“园丁”',
+        badge: '作者短帖',
+        anchor: 'Eliminate it with architecture',
+        paragraphs: [
+          '在《Every team needs a gardener》里，Lauren 把高并发 AI 团队里最值钱的一个角色叫作“代码库园丁（Gardener）”。园丁不是天天盯紧每一个 PR 挑格式毛病的监工，而是盯住整条 PR 流里反复冒头的坏味道：比如一周内第三次冒出重复的判空工具、像藤蔓一样蔓延的 lint ignore、或者绕过封装直连数据库的查询。',
+          '她的园丁习惯分五步走：持续巡检 PR 流、把可疑的坏味道先记进队列不急着单次救火、等同类错误出现两次再归成一类、挑几条典型提交抽样试菜看清根因，最后动手改“土壤”：把拔掉的每一根杂草变成架构、类型或 Lint 规则，让它再也长不出来。',
+          '为什么强调“出现两次再出手”？因为一次偶发失误可能是个例，立刻写规则容易把仓库搞得过度繁琐；可一旦同一个错误在不同会话里第二次出现，就说明仓库土壤本身在诱导 Agent 犯错，这时候动手改造性价比最高。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '纠错五层金字塔（Poteto Pyramid）与 /correct',
+        badge: '仓库规范',
+        anchor: 'Keep the rule table',
+        paragraphs: [
+          '发现重复错误后，往哪一层修最划算？Lauren 给出了清晰的杠杆排序，后来在演讲里整理成 Poteto Pyramid（纠错金字塔），并写进了 /correct 和 Encode Lessons in Structure 原则里：',
+          '第一层（最硬）：用架构和数据结构直接消灭问题。让每份状态只有一个 Owner、每件事只有一种受支持的写法、藏起内部模块让错误 import 直接失败、把手动同步的清单改成单一事实来源，顺手删掉会让 Agent 照抄的旧代码。',
+          '第二层：用类型系统和编译器卡死，让非法状态写都写不出来；如果错代码还能过编译，就补一条带明确修复指引的 Lint 或 CI 检查（报错信息里直接写明应该改用哪个文件、类型或函数）。第三层：补一条测行为的测试。第四层（最弱）：实在只能靠人工判断的事，才写进 AGENTS.md 或 Skill 文本，因为 Agent 跳过了也不会报错。至于排在最外层的“靠人每次 Review 拦住”，Lauren 直接在原帖里标了四个字母：ngmi（not gonna make it）。',
+          '运行 /correct 时，它会自动翻阅近期提交、Revert、Review 评论和解释 workaround 的注释，归出重复错误类，按最高可行层级逐类提交修复，并强制用一条真实的历史错代码证明新检查确实会报错。同时它会在 Agent 指令文件里维护一张“规则与强制手段对照表”：一旦某条规则后面没挂任何自动化检查又再次复发，就在同一次改动里把它升级到硬约束；规则彻底不可能再触发时，顺手把文字规则删掉。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '六条架构原则：让弱模型顺手写出的代码也合法',
+        badge: '仓库规范',
+        anchor: 'Type System',
+        paragraphs: [
+          'pstack 的 6 条 Architecture 原则，其实就是把“园丁改土”拆成六种具体手法。比如在 SpaceXSI 内部构建的桌面框架 Dune 里，Lauren 团队用严格的架构与 CI 规则禁掉了极易写错的 useEffect 和跨线程导入，把复杂状态收口到统一模型里，哪怕换较弱的模型来写功能，也很难把状态写乱。',
+          '这六条原则彼此咬合：Model the Domain 用状态机、判别联合或注册表消灭散落各处的 if/else；Boundary Discipline 把校验集中在 CLI、网络和配置入口，系统内部只信任已经解析好的强类型；Type System Discipline 用 Brand Types 和判别联合让非法状态过不了编译。',
+          '遇到执行与演进，则靠后三条守住底线：Make Operations Idempotent 保证步骤重跑或崩溃恢复后收敛到同一终态；Migrate Callers Then Delete Legacy APIs 要求同波次迁完调用方并立刻删掉旧 API，防止 Agent 在新旧两套接口之间左右摇摆；Separate Before Serializing Shared State 强调并发写同一资源前先用独立目录或 Worktree 隔离，别一上来就加锁。',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Poteto Pyramid 纠错五层杠杆对照（依据 skills/correct/SKILL.md 与作者短帖）',
+      headers: ['层级（由强到弱）', '手段', 'Agent 违规时的反馈', '典型做法'],
+      rows: [
+        ['1 · 架构与数据结构', '单一所有权、隐藏内部导出、删旧路', '根本找不到错误入口，想写错都写不出来', '把散落的状态收口到单模块；删掉已废弃的旧 API'],
+        ['2 · 类型与编译器', '判别联合、Brand Types、边界解析', '编译直接报红，立刻被挡回', '用 UserId 品牌类型取代裸 string，消灭参数传反'],
+        ['3 · Lint / CI 检查', '自定义 Lint 规则、CI 增量拦截', '本地与 CI 报错，且错误信息点名正确用法', '禁止直连 DB Client，报错提示改用 repo 层；旧债只拦新增'],
+        ['4 · 行为测试', '针对外部可观察结果的回归测试', '跑测试时挂掉，提醒行为被破坏', '校验真实输出而非 Mock 调用次数'],
+        ['5 · 文档 / 人工 Review', 'AGENTS.md 文本规则 / 人工审 Diff', '跳过也不报错，高并发下必然漏网（ngmi）', '只留给确实无法机械判断的权衡原则'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么说“不断往 AGENTS.md 里加警告句子”往往治不住 Agent 重复犯错？',
+        hint: '从反馈机制与仓库样例两个角度看。',
+        answer: '文本规则没有强制报错机制，Agent 上下文一长或跳读时就会忽略；同时如果代码库里仍留着旧的坏写法，冷启动 Agent 会照着最近的现存代码复制。只有把规则下沉到架构、类型或带明确提示的 Lint/CI，违规立刻报红，才不会复发。',
+      },
+      {
+        q: '如果老代码库里某种坏模式已经出现 80 处，短期不可能一次性全改完，/correct 建议怎么加 Lint 检查？',
+        hint: '看看 skills/correct/SKILL.md 第 20 行的增量策略。',
+        answer: '不要等全库清零再上规则，可以先让检查“只拦截本次改动新增的违规（fail only when a change adds more）”，先止血防扩散，并在报错信息里写清应该改用的新类型或函数，再逐步清理存量。',
+      },
+      {
+        q: '某条旧 API 已经有了新版本，但团队怕出事留着旧 API 慢慢迁，为什么这在 AI 协作里比在纯人类团队里危险得多？',
+        hint: '结合“Agent 照着最近打开的文件抄”的特点。',
+        answer: '人类开发者开会听过“别用旧 API”，但每次冷启动的 Agent 只要恰好打开了一个还在调旧 API 的文件，就会继续按旧模式扩散调用面，导致永远迁不完。pstack 要求在同一波次迁完调用方并立刻删除旧 API。',
+      },
+    ],
+    transfer: '翻一下你仓库最近 20 条 PR 评论或 Revert 记录，挑出一条“至少说过两次”的人工提醒。问自己：能不能不用加文档，而是用一条类型收窄、隐藏导出，或一句带修复提示的 ESLint / CI 规则把它挡住？',
+  },
+
+  // ===================== PART II =====================
+  {
+    id: 'ch03-setup-harness',
+    num: '03',
+    partId: 'part-2',
+    status: 'full',
+    title: '安装、配置与跨宿主适配',
+    en: 'Setup, Budgets & Cross-Harness Mapping',
+    skillsTag: '/setup-pstack · /poteto-help',
+    minutes: 12,
+    lead: '10 秒装进 Cursor 或 Claude Code，配好模型预算档位，分清哪些能力自带、哪些依赖外部插件。',
+    goal: '能在 Cursor 或 Claude Code 中正确完成 pstack 安装与模型预算配置，并清楚未打包外部依赖的边界。',
+    labId: 'setup-sandbox',
+    illustration: {
+      src: './illustrations/06-setup-harness.jpg',
+      alt: '安装配置与跨宿主适配信息图',
+      caption: '用 /setup-pstack 选定推理预算，Cursor 按 Opt+Enter 固定模式，Claude Code 按适配表加 /pstack: 前缀并映射工具。',
+    },
+    execCard: {
+      when: '首次安装 pstack、切换推理预算省 Token、或把 pstack 迁移到 Claude Code 时。',
+      rules: [
+        'Cursor 用 /add-plugin pstack，输入 /poteto-mode 时按 Opt+Enter 固定为 Custom Mode 防遗忘。',
+        'Claude Code 用 /plugin marketplace add cursor/plugins，所有命令带 /pstack: 前缀并按 harness 表映射工具。',
+        '/deslop、control-ui、control-cli 属于 cursor-team-kit；/loop、Bugbot、benny 属于 Cursor 独占。',
+      ],
+      prompt: '/setup-pstack',
+      skills: ['setup-pstack', 'poteto-help', 'docs/harness/claude-code.md'],
+    },
+    sources: [
+      { label: '01-setup.md', path: 'docs/guide/01-setup.md', anchors: ['Install the plugin', 'Pick your models', 'Keep the cost in check'] },
+      { label: 'claude-code.md', path: 'docs/harness/claude-code.md', anchors: ['Tools', 'Subagent fields', 'Models', 'Cursor-only features'] },
+      { label: 'setup-pstack', path: 'skills/setup-pstack/SKILL.md', anchors: ['Detect available models', 'Load current state'] },
+      { label: 'poteto-help', path: 'skills/poteto-help/SKILL.md', anchors: ['Find out what they need'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '10 秒装好：Cursor 与 Claude Code 两条路线',
+        badge: '仓库规范',
+        anchor: 'Install the plugin',
+        paragraphs: [
+          '装上 pstack 只需要一行命令。在 Cursor 对话框里输入 /add-plugin pstack，确认安装完成后再跑一次 /setup-pstack，就能开始用。日常使用有个非常关键的小动作：在 Cursor 的 / 补全菜单里选中 /poteto-mode 时，按 Option+Enter（Windows 为 Alt+Enter）而不是直接回车。这样会把它固定成 Custom Mode，整段对话每一轮都会留在上下文里；直接回车只对当前一条消息生效，聊长了就会淡出。',
+          '如果你用 Claude Code，官方同样内置了完整适配。先执行 /plugin marketplace add cursor/plugins，再执行 /plugin install pstack@cursor-plugins。需要注意两点：第一，Claude Code 会给插件命令自动加上命名空间前缀，所以每条命令都要写成 /pstack:setup-pstack、/pstack:poteto-mode；第二，模型配置会写入 ~/.claude/rules/pstack-models.md（而不是 Cursor 的 ~/.cursor/rules/pstack-models.mdc），新开会话时生效。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '/setup-pstack 预算档位与模型角色分层',
+        badge: '仓库规范',
+        anchor: 'Pick your models',
+        paragraphs: [
+          'pstack 严谨的代价是会派发子 Agent 和多模型评审团，所以 /setup-pstack 把模型按角色拆开，并给了 large、medium、small 三档预算。默认配置等同于 large：写代码、写文档和主判断跑在 Opus 5.5 xhigh，评审团和 Swarm Worker 跑在 high，没有任何角色会高过 xhigh。medium 把各角色推理档位降一级，small 降两级，Token 花费明显更省。',
+          '这套默认配置里有个容易被忽略的细节：Fable 5.2 并不是默认主力写手。除了参与跨模型评审团之外，只有当你点名指定它，或者 Opus 5.5 对同一份 brief 连续两次没通过验收检查时，系统才会启用 Fable 5.2 当“逃生阀”。',
+          '如果你习惯跟着主对话模型走，可以把某个角色设成 auto 或 inherit-parent。两者意思完全一样：它们不是模型名（别当成 model slug 传给 API），而是告诉 pstack 省略子 Agent 的 model 字段，直接继承父会话的模型。对于评审团角色，配置项是一个列表，每多写一项就多起一个子 Agent，想省钱可以直接缩短评审团名单。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '跨宿主适配真相：Cursor 与 Claude Code 怎么映射？',
+        badge: '仓库规范',
+        anchor: 'Tools',
+        paragraphs: [
+          'pstack 的 Skill 正文里写的是 Cursor 的工具名和字段名，在 Claude Code 下靠 docs/harness/claude-code.md 这张转换表一次读入、按表翻译：Cursor 的 Task 工具对应 Claude Code 的 Agent 工具，AskQuestion 对应 AskUserQuestion，Todo 列表对应 TodoWrite，子 Agent 类型 poteto-agent 和 comment-sicko 要带前缀写成 pstack:poteto-agent 与 pstack:comment-sicko。',
+          '隔离环境也有清晰映射：Cursor 的 environment: "cloud" 在 Claude Code 里映射为 isolation: "worktree"，readonly: true 对应 subagent_type: "Explore"（因为 Explore 仍带 Bash，brief 里还会补一句“不准改文件”并在事后检查 git status）。模型名也会做规范化：例如 claude-opus-5-5-xhigh-fast 拆成 model: "opus" 和 effort: "xhigh"，去掉 -fast 后缀，非 Claude 的 gemini-* 别名则省略 model 字段回落到会话模型。',
+          '还有一个很实用的降级规矩：Claude Code 没有 Cursor Automations、Bugbot、云端 Agent 面板或内置 PR 工具。遇到这些独占步骤时，Claude Code 不会卡死或瞎重试，而是只输出一行 Skipped in Claude Code: <step>. <reason>. 然后继续往下跑；至于 PR 操作，则直接用 gh pr create 等 CLI 命令替代。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '未打包依赖边界与 /poteto-help 零消耗问路',
+        badge: '仓库规范',
+        anchor: 'Keep the cost in check',
+        paragraphs: [
+          '新手照着文档跑时最容易碰到的困惑，是看到 /deslop、control-ui、control-cli、/loop 或 Bugbot 这些名字，却在 pstack 仓库里翻不到它们的 SKILL.md。原因在于它们本就不打包在 pstack 里：/deslop、control-ui、control-cli 属于另一个插件 cursor-team-kit；/loop、Bugbot、Cursor Projects 和 automations 里的 benny 则是 Cursor 平台独占能力。没有 /deslop 也没关系，直接在提交前用大白话要求“删掉废话注释、没依据的防御判断、死兼容路径和无关改动”就能达到同样效果。',
+          '另外，/setup-pstack 跑到最后会自动检查你的仓库里有没有验证技能，没有的话会主动问你要不要顺手跑一次 /create-verification-skill，再问一次要不要跑 /create-formal-verification-skill。官方建议很实在：如果你刚接触 pstack，第一个建议选 Yes，这是整套插件里回报率最高的一项投入；第二个只在代码里有并发、重试、状态机或解析器时才需要。',
+          '平时拿不准该用哪个 Skill、怎么写 Prompt，千万别硬猜着跑一轮烧 Token，直接敲 /poteto-help 提问（比如 /poteto-help how do i get poteto-mode to stay on every turn?）。它只回答做法、给你一段可直接发送的提示词和源码链接，绝不偷跑任务。',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Cursor 与 Claude Code 关键差异与外部依赖对照（依据 01-setup.md 与 claude-code.md）',
+      headers: ['能力 / 配置项', 'Cursor', 'Claude Code'],
+      rows: [
+        ['安装命令', '/add-plugin pstack', '/plugin marketplace add cursor/plugins 后安装 pstack@cursor-plugins'],
+        ['命令调用格式', '/poteto-mode、/setup-pstack', '全部带前缀：/pstack:poteto-mode、/pstack:setup-pstack'],
+        ['模型规则文件', '~/.cursor/rules/pstack-models.mdc', '~/.claude/rules/pstack-models.md（不写入 CLAUDE.md）'],
+        ['子 Agent 与隔离', 'Task 工具 · environment: "cloud"', 'Agent 工具 · isolation: "worktree"'],
+        ['独占 / 外部依赖', '原生支持 /loop、Bugbot、benny；/deslop 需另装 cursor-team-kit', '无 Automations / Bugbot / 云端 Agent，遇独占步骤按表跳过并标明；PR 用 gh CLI'],
+      ],
+    },
+    recalls: [
+      {
+        q: '在 Cursor 里调用 /poteto-mode 时，直接按 Enter 和按 Option+Enter（Alt+Enter）有什么本质区别？',
+        hint: '想想多轮对话之后上下文里的规则会不会失效。',
+        answer: '直接按 Enter 只把 /poteto-mode 附着在当前这一条消息上，聊几轮后纪律就会淡出；按 Option+Enter 会把它固定为 Custom Mode，每一轮对话都会保持生效，直到你手动退出。',
+      },
+      {
+        q: '把某个模型角色设成 auto 或 inherit-parent 时，为什么不能把这两个词当成模型 slug 直接传给底层 API？',
+        hint: '回忆 01-setup.md 和 claude-code.md 里的约定。',
+        answer: 'auto 和 inherit-parent 在 pstack 里是约定指令，意思是“省略子 Agent 调用里的 model 字段，让子 Agent 直接继承主会话当前模型”。如果当成真实模型名传给接口，会导致工具调用直接报错。',
+      },
+      {
+        q: '你正在用 Claude Code 跑一套需要验证和提 PR 的 pstack 流程，发现仓库里没有 /deslop、也没有 Bugbot，应该怎么处理？',
+        hint: '区分哪些可以等价替代，哪些按适配表记录跳过。',
+        answer: '/deslop 属于未打包的 cursor-team-kit，可以用自然语言要求清理废话注释、多余防御代码和无关改动替代；PR 创建与审查线程用 gh CLI 正常处理；而 Cursor 独占的 Bugbot 配置或自动化唤醒则按 claude-code.md 记录 Skipped in Claude Code 后继续执行，不卡死流程。',
+      },
+    ],
+    transfer: '打开你的 Cursor 或 Claude Code，跑一次 /setup-pstack，看看它为你检测出哪些可用模型；再试着用 /poteto-help 问一个你当前仓库里的真实任务，感受“先问路、不偷跑”的用法。',
+  },
+
+  {
+    id: 'ch04-poteto-mode',
+    num: '04',
+    partId: 'part-2',
+    status: 'full',
+    title: '单入口 /poteto-mode：给目标，不给微操',
+    en: 'The Front Door Router & Worker Contract',
+    skillsTag: '/poteto-mode · worker.md · /sharpen',
+    minutes: 20,
+    lead: '你不需要背诵 59 个技能名。把目标和能验出对错的完成标准交给 /poteto-mode，让路由器、剧本和子 Agent 宪章替你守规矩。',
+    goal: '写出“只给目标与验收、不写手把手步骤”的简洁 Prompt，理解 /poteto-mode 路由机制、worker.md 子 Agent 宪章与“默认新开不 Resume”原则。',
+    labId: 'prompt-clinic',
+    illustration: {
+      src: './illustrations/02-poteto-router.jpg',
+      alt: '/poteto-mode 路由调度台与 worker.md 宪章信息图',
+      kicker: '主题信息图 · /poteto-mode 路由调度台',
+      caption: '别再写手把手的长步骤，只给“目标 + 验收标准”；主路由会自动匹配 22 套剧本，每个新开的子 Agent 第一行都要先读 worker.md。',
+      afterSectionIndex: 1,
+    },
+    execCard: {
+      when: '启动任何需要工程严谨度的任务（修 Bug、加功能、重构、调研、性能排查、过夜运行）。',
+      rules: [
+        'Prompt 里只写五样：目标、能明确判对错的 Done 条件、要交什么证据、已知线索、真约束；别写实现步骤和 Skill 清单。',
+        '每个派发出去的子 Agent 首行必须读 worker.md，否则主会话里 Slash Command 加载的规矩传不到子 Agent 身上。',
+        '返工、重试或下一个队列任务默认开全新 Subagent（Fresh Subagents），别在被试错污染的上下文里反复 Resume。',
+      ],
+      prompt: '/poteto-mode this command emits duplicate records after a retry. repro first, then fix and verify. show me the real command output.',
+      skills: ['poteto-mode', 'poteto-agent', 'worker.md', 'in-your-own-words', 'sharpen', 'reframe'],
+    },
+    sources: [
+      { label: 'poteto-mode/SKILL.md', path: 'skills/poteto-mode/SKILL.md', anchors: ['Non-negotiables', 'Principles', 'Autonomy', 'Subagents', 'Playbooks'] },
+      { label: 'worker.md', path: 'skills/poteto-mode/worker.md', anchors: ['You are working for the operator', 'PR body'] },
+      { label: 'poteto-agent.md', path: 'agents/poteto-agent.md', anchors: ['Poteto subagent'] },
+      { label: 'in-your-own-words', path: 'skills/in-your-own-words/SKILL.md', anchors: ['Restate'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '为什么“写满步骤的保姆 Prompt”反而害了 Agent？',
+        badge: '仓库规范',
+        anchor: 'Non-negotiables',
+        paragraphs: [
+          '工程师刚接触 Agent 时，习惯把 Prompt 写成一份 10 步操作指南：“第一步读 A.ts，第二步猜是不是缓存问题，第三步加个 if 判断，第四步跑单测……”在 pstack 看来，这就是微操（micromanagement），坏处很明显。',
+          '手写步骤经常会漏掉或打乱 Playbook 原本严密的顺序，比如你一上来就让它改代码，跳过了先复现和查调用面。更麻烦的是，把你自己对根因的猜测提前塞进 Prompt，会让模型顺着你的偏见去“凑证据”，而不是去找真正的原因。',
+          'pstack 的做法很干脆：记住一个入口 /poteto-mode，把你的目标、能明确判对错的完成标准（Done check）、要看什么证据、已经观测到的客观事实，以及硬约束（如 repro first、don\'t change any code yet、zero behavior change）用大白话说清楚，剩下的路线交给路由器。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '解剖路由器：一条指令进来后发生了什么？',
+        badge: '仓库规范',
+        anchor: 'Playbooks',
+        paragraphs: [
+          '你在对话框里触发 /poteto-mode 后（Cursor 里补全时按 Opt+Enter 可以固定为 Custom Mode，免得聊几轮就忘），Agent 会按四件事往下走：',
+          '先在第一条回复里简短复述你的目标，以及满足目标所需的最小改动，免得一开始就跑偏。接着把任务匹配到 22 个内置 Playbook 之一（如果任务跨多模块、找不到现成剧本，就交给 /figure-it-out 临时拆解），再把剧本里的步骤全写进 TodoList 逐项销账。',
+          '同时，它会扫一遍内置的 24 条 Principles 索引。这些原则文件平时不占上下文，只有当前任务命中了触发条件，Agent 才会整篇读入对应的 SKILL.md，并在最后交代清楚“这条原则具体改了哪个决定”。整个过程中，Non-negotiables（非妥协触发律）始终生效：写文字要过 /unslop，报数字要过 /benchmark-checklist，提交前清理注释和 Slop。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: 'worker.md 与“默认新开子 Agent”的工程真相',
+        badge: '仓库规范',
+        anchor: 'Subagents',
+        paragraphs: [
+          '多 Agent 协作最隐蔽的翻车点在于“规则断层”：你在主对话里输入了 /poteto-mode，主 Agent 读到了全部纪律，但主 Agent 派发出去干活的子 Agent（Subagent）不会自动继承 Slash Command 的提示词。如果直接派发一个普通 generalPurpose 子 Agent，它会立刻退回默认习惯：乱加注释、遇到小选择就弹窗问你、提交草稿 PR。',
+          'pstack 用两道保险堵住了这个漏点：第一，所有代码委派必须使用专职的 poteto-agent，且任何子 Agent 的 kickoff 第一行强制写死 Read <绝对路径>/worker.md before anything else.；第二，worker.md 定了 9 条很短的规矩：以 kickoff 里的验收线为准（不准私自加戏加门禁）、可逆决定直接做完再汇报、PR 一律 Ready for Review 且正文不超过 40 行，长日志放文件或评论里。',
+          '同样反直觉的是“Fresh Subagents by Default（默认新开子 Agent）”原则：遇到返工、修 Review 意见、重试失败任务或跑队列下一项，不要偷懒 Resume 旧子 Agent，而是开一个上下文干干净净的新子 Agent，把原始目标、最新指令、前任报告和分支指针交给它。旧对话里残留的错误推理路径会污染后续判断，只有在保留昂贵的本地未提交状态或运行进程时才破例 Resume。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '写第一行代码前的三把对齐小刀',
+        badge: '作者长文',
+        anchor: 'Restate',
+        paragraphs: [
+          '如果你手头的需求本来就乱（比如一段吵了 40 条消息的 Slack 讨论，或你自己还没想透的模糊想法），直接扔进 /poteto-mode 也会放大歧义。Lauren 在《Complete Guide Pt. 2》里重点介绍了“间接提示（Indirect Prompting）”，后来在仓库里固化成了三个很轻的对齐技能：',
+          '/in-your-own-words（仅 7 行）：让 Agent 在不掺入你猜测的前提下，用自己的大白话复述到底出了什么问题、你真正想达成什么。理解哪里有偏差，写第一行代码之前就能露出来。',
+          '/sharpen（16 行）：当你觉得自己的 Prompt 太泛、容易诱发过度设计时调用它。它只干一件事：把任务“变深，而不是变大”，把模糊愿望改写成边界清晰的指令。',
+          '/reframe（16 行）：当你说不清自己正在造的东西叫什么时，让它去相邻工程领域借用成熟的专家术语重写你的描述。一旦有了准确命名（例如把“定时看状态再重发”重述为“幂等退避重试 + 死信队列”），不管是查资料还是让模型写方案，准度都会明显高一截。',
+        ],
+      },
+    ],
+    table: {
+      caption: '清晰的目标 Prompt vs 保姆微操 Prompt 对照（整理自 poteto-help/references/prompting.md）',
+      headers: ['维度', '应该放进 Prompt（给目标）', '应该刻意留空（防微操）'],
+      rows: [
+        ['目标与现状', '用户遇到了什么症状、已有的报错日志或复现链接', '你自己对代码根因的未经证实猜测'],
+        ['完成标准', '能明确判对错的 Done 条件（如旧输出字节一致、JSON 可解析）', '模糊形容词（“写得优雅点”“优化一下体验”）'],
+        ['执行路径', '必要的硬约束（repro first / 只读调查 / 不可改基线）', '手把手 1-2-3 实现步骤或强制指定一长串 Skill 顺序'],
+        ['交付证据', '要求交出真实命令输出、录屏、快照或前后对比数字', '只说“改完告诉我”'],
+        ['自治边界', '过夜/免确认授权（im going to bed / 别问我直接提交）', '每改一个小文件都停下来问“这样可以吗”'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 pstack 硬性要求每个子 Agent 启动时的第一行指令必须是读取 worker.md？',
+        hint: '想想 Slash Command 加载的上下文作用域。',
+        answer: '通过 /poteto-mode 加载的规则只存在于主会话中，不会自动传递给派发出去的 Task 子 Agent 或云端 Project Worker。如果首行不强制读取 worker.md，子 Agent 就会退回默认行为：乱问可逆问题、私自加多余检查、开草稿 PR 或写 200 行废话 PR 正文。',
+      },
+      {
+        q: '一个子 Agent 修 Bug 失败了，为什么 pstack 默认建议新开一个子 Agent，而不是 Resume 原来的那个继续改？',
+        hint: '考虑上下文窗口里的“错误尝试残影”与 Token 质量。',
+        answer: '失败会话的上下文里塞满了错误的假设、死胡同日志和反复打补丁的轨迹，继续 Resume 会让模型被先前的沉没成本牵着走。新开一个干净子 Agent，只给它原始目标、新指令、前任简报和分支路径，反而更容易跳出思维定势（仅在保留难以迁移的本地未提交状态或运行中进程时才 Resume）。',
+      },
+      {
+        q: '下面这条 Prompt 踩了 pstack 的哪两个大忌？“/poteto-mode 我觉得是 Redis 缓存过期导致的登录失败，请先用 /how 看 auth.ts，再用 /tdd 写个测试，然后把 TTL 从 60s 改成 300s 顺便重构一下中间件。”',
+        hint: '对照 Prompt 减法表，检查“原因猜测”“手写步骤”和“混杂目标”。',
+        answer: '① 提前塞入未经证实的原因猜测（“我觉得是 Redis 过期”）并直接指定了改法（改 TTL），诱导 Agent 跳过科学复现；② 手动指定 Skill 顺序且在修 Bug 任务里夹带不相关的重构。正确写法是只陈述登录失败的症状、日志，加一句 repro first, then fix and verify，把诊断路径留给 bug-fix 剧本。',
+      },
+    ],
+    transfer: '从你最近和 Cursor / Claude Code 的对话历史里找一条最长的 Prompt，用本章的“五留三去”清单给它瘦身：删掉实现步骤和主观猜测，补上一句能明确判对错的 Done 条件和所需证据，看看压缩后是不是不到 4 句话。',
+  },
+
+  {
+    id: 'ch05-understand-first',
+    num: '05',
+    partId: 'part-2',
+    status: 'full',
+    title: '动手前先看懂：监督比你更聪明的人',
+    en: 'Understand Before Changing Anything',
+    skillsTag: '/how · /why · /teach · /recall',
+    minutes: 15,
+    lead: '代码只记录了“现在怎么跑”，没记录“当年为什么这样写”。先拉齐心智模型，再决定动不动手。',
+    goal: '区分 /how、/why、/teach、/recall 以及三种只读取证剧本的适用场景，学会在不动一行代码前监督前沿模型。',
+    labId: 'understand-detective',
+    illustration: {
+      src: './illustrations/07-understand-first.jpg',
+      alt: '动手前先看懂代码：四把理解钥匙信息图',
+      caption: '/how 查现在怎么跑，/why 查 Git 与事故历史，/teach 讲清权衡，/recall 拼回本机对话与团队共享记录。',
+    },
+    execCard: {
+      when: '接手陌生子系统、遇到诡异历史逻辑不敢乱删、或切回上周做了一半的复杂议题时。',
+      rules: [
+        '/how 追运行机制，/why 查 Git/PR/事故历史（绝不靠看代码瞎猜意图），/teach 把机制和历史揉到一起讲清楚。',
+        '/recall 同时查本机聊天记录和共享事故记录，防止只靠单一会话漏掉线上已回滚的坑。',
+        '拿不准原因时在 Prompt 里加一句 don\'t change any code yet，强制落入只读 investigation 剧本。',
+      ],
+      prompt: '/poteto-mode use /how to explain how retries work here, then use /why to trace why the lock timeout is 3s. don\'t change any code yet.',
+      skills: ['how', 'why', 'teach', 'recall', 'investigation', 'runtime-forensics', 'trace-forensics', 'session-pickup'],
+    },
+    sources: [
+      { label: '03-understand.md', path: 'docs/guide/03-understand.md', anchors: ['Start with a read-only investigation', 'Trace behavior', 'Dig up history', 'Take over prior work'] },
+      { label: 'how/SKILL.md', path: 'skills/how/SKILL.md', anchors: ['Explain'] },
+      { label: 'why/SKILL.md', path: 'skills/why/SKILL.md', anchors: ['Why'] },
+      { label: 'recall/SKILL.md', path: 'skills/recall/SKILL.md', anchors: ['Your context lives in two records'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '怎样监督一个“读代码比你快十倍”的 Agent？',
+        badge: '作者长文',
+        anchor: 'Start with a read-only investigation',
+        paragraphs: [
+          'Lauren 在《The Complete Guide to pstack Pt. 2》里抛出了一个很现实的难题：前沿模型几分钟就能读完整个子系统并写出几千行代码，而人类不可能逐行背下十万行细节。在这种情况下，怎么监督一个在某些局部比你更熟代码的执行者？',
+          '她的答案很朴素：在它动任何一行代码之前，逼它用你能核验的语言讲清楚系统现在怎么跑、当年为什么这么写。Agent 犯错大多逃不出两种原因：要么没听懂你要什么，要么手里缺上下文就急着改代码。如果没建起清晰的运行心智模型就直接上手，它通常会盯住第一个看着像问题的地方贴补丁，顺手埋下第二个更隐蔽的 Bug。',
+          '遇到原因不明的线上故障或陌生模块，别一上来要修复方案，先在 Prompt 末尾加一句 don\'t change any code yet，并补一句“告诉我用了什么数据、哪些是证据、哪些是猜测”。这会把任务稳稳送进只读的 investigation 剧本，等根因查清，再新开一步去修。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '四把理解钥匙：/how、/why、/teach 与 /recall',
+        badge: '仓库规范',
+        anchor: 'Trace behavior',
+        paragraphs: [
+          'pstack 把“先看懂”拆成了四个分工很细的技能，各管一段，互不混用：',
+          '/how 查机制：派出一个只读子 Agent 顺着代码把调用链、关键类型、状态流转和非直觉边界梳理出来，按资深工程师带新人的深度讲给你听，不改文件。',
+          '/why 查历史：这是最容易被误用的一把钥匙。/why 明确禁止只靠读当前代码去脑补作者意图，它必须去翻 Git 提交历史、PR 讨论和事故记录；凡是作者写过的就贴原文引用，凡是 Agent 自己推的就必须标明“推断”，如果历史里压根没人写过原因，直接回答“没人记下来”本身就是有价值的结论。遇到一团乱麻的老模块，先 /why 再 /how 往往最省事。',
+          '/teach 讲权衡：当你不想只看摘要、而是想真正搞懂一套方案时用它。它会把 /how 和 /why 的结果揉在一起，配合小图一步步讲透。Lauren 特别推荐在提示词里加上“convince me（说服我）”，比如 /teach me how this PR changes retries. convince me it fixes the cause and not the symptom. 这能把观光式介绍变成可盘问的论证，也能顺带逼着 Agent 去核对自己的每一条说法。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '/recall 的双记录法则：别只靠自己的聊天记录',
+        badge: '仓库规范',
+        anchor: 'Your context lives in two records',
+        paragraphs: [
+          '隔了一周切回旧议题时，很多人会翻自己的聊天记录。但 /recall 的设计里藏着一条很扎实的工程观察：“你的上下文其实分布在两份记录里。”',
+          '第一份是你自己的本机聊天转录（Cursor 存在 ~/.cursor/projects/<slug>/agent-transcripts/，Claude Code 存在 ~/.claude/projects/<slug>/），记着你做过什么决定；第二份是团队共享记录，包括 Git 提交、Issue 跟踪器、讨论频道和线上错误监控。一个拖了很久的 Bug，大半段故事都留在别人提的工单、合了又回滚的 PR 和仍在报警的日志里。',
+          '所以只要你问的是某个具体功能、模块或 Bug（哪怕你说的是“recall my work on X”），/recall 都会并行扇出两路子 Agent：一路按真实修改时间（ls -t，绝不按 UUID 排序）筛你的本机对话，另一路去扫共享记录，最后再用 git 和 gh 核对线上实时状态，交回一份不超过一屏的四段简报：现状胶囊、带状态标签的线索清单（如 [merged #N]、[reverted #N]）、反复出现的问题，以及下一步最该做的一件事。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '三种只读取证剧本与 Session Pickup 接力',
+        badge: '仓库规范',
+        anchor: 'Take over prior work',
+        paragraphs: [
+          '除了常规代码阅读，pstack 把只读排查按信号来源分成了三个剧本：看静态逻辑和历史意图走 investigation；排查正在跑的进程里出现的内存泄漏、空转 CPU 或界面闪烁，走 runtime-forensics 对运行中的进程插桩取证；手里已经拿到现成的 cpuprofile、heapsnapshot 或 spindump，则直接走 trace-forensics 把热点帧映射回源码行号，只给诊断不乱改代码。',
+          '另外要分清 /recall 和 session-pickup 的边界：/recall 用来跨多段近期聊天和共享记录拼回某个主题的全局现状；如果你要接手某一条具体的历史分支或前任 Agent 留下的半成品（比如它昨晚写了一半停下了），该用的是 session-pickup 剧本。它会把先前的决策日志和分支状态当成权威现场，先还原已经做完的部分、对照原始目标核验前任结论，再从断点接着往下干，不重头推导。',
+        ],
+      },
+    ],
+    table: {
+      caption: '动手前先看懂：技能与只读剧本分工速查（依据 03-understand.md 与 recall/SKILL.md）',
+      headers: ['工具 / 剧本', '查什么信息源', '典型提问方式', '核心防呆规则'],
+      rows: [
+        ['/how', '当前工作区源码与调用链', '/how do we dedupe notifications?', '只读探索，产出运行机制与关键类型'],
+        ['/why', 'Git 提交、PR 讨论、事故记录', '/why was the retry limit set to five?', '严禁只看代码瞎猜；区分引用与推断'],
+        ['/teach', '融合 /how + /why + 图示', '/teach me why you chose this over a queue. convince me.', '用“说服我”把观光介绍变成可核验论证'],
+        ['/recall', '本机聊天转录 + 共享工单/回滚/监控', '/recall my work on virtualized list from yesterday', '双记录并行查，最后用 git/gh 核对现态'],
+        ['runtime / trace forensics', '运行中进程插桩 / 离线 Profile 文件', '这里有一份 cpuprofile，告诉我耗时在哪行，no fix yet', '只交诊断报告，不顺手改业务代码'],
+        ['session-pickup', '特定分支 + 决策日志 + 接力便签', 'take over this branch and continue from the decision log', '不重复做已完成步骤，先核验再续跑'],
+      ],
+    },
+    recalls: [
+      {
+        q: '面对一段看着像多余代码的 3 秒超时逻辑，为什么应该先跑 /why 而不是直接让 Agent 看代码解释原因？',
+        hint: '代码里通常只写了“是什么”，没写“踩过什么坑”。',
+        answer: '直接看代码时，模型很容易编出一个听起来头头是道的合理化解释，却漏掉历史上真正的事故约束。/why 会强制查阅 Git 提交、PR 讨论和事故记录，把真实引用和主观推断分开标明，防止“好心重构把旧线上保护删掉”。',
+      },
+      {
+        q: '同样是找回之前的上下文，什么时候用 /recall，什么时候用 session-pickup 剧本？',
+        hint: '区分“跨多条线索摸清主题现状”与“续跑某条具体分支”。',
+        answer: '/recall 适合切回一个持续了几天或几周的主题，并行检索你的多段历史聊天记录和团队共享工单/回滚记录，拼出全局简报；session-pickup 适合接管某一条具体的未完成分支或前任 Agent 留下的断点，直接读决策日志和现场状态接着干。',
+      },
+      {
+        q: '为什么在 /teach 的 Prompt 里加上“convince me（说服我）”效果会明显更好？',
+        hint: '想想它改变了 Agent 组织答案的方式。',
+        answer: '普通提问常换来一段泛泛的功能导览；加上“convince me”会把任务变成有举证义务的论证，逼着 Agent 真正回去读代码、摆出证据并正面回答权衡，也让你更容易看出哪里逻辑没闭环。',
+      },
+    ],
+    transfer: '在你的常用仓库里找一段你一直不敢动的“祖传逻辑”，先发一条 /poteto-mode use /why then /how ... don\'t change any code yet，看看它翻出的历史提交里，有没有你原本以为多余、其实救过线上命的细节。',
+  },
+
+  {
+    id: 'ch06-code-as-design',
+    num: '06',
+    partId: 'part-2',
+    status: 'full',
+    title: '用代码做设计，不在纸上空想计划',
+    en: 'The Best Spec Is Code',
+    skillsTag: '/architect · /arena · /interrogate · /swarm',
+    minutes: 18,
+    lead: '长篇纸面计划常常制造“进步的幻觉”。先写 README，再跑原型或多模型竞技场，等形状尘埃落定再列清单。',
+    goal: '按分歧大小逐级加码设计流程（/architect → prototype → /arena → /interrogate），理解 README 驱动开发与“何时才写计划”。',
+    labId: 'arena-graft',
+    execCard: {
+      when: '跨模块架构改动、有实质分歧的方案选型，或团队在抽象文档里争论不休时。',
+      rules: [
+        '永远不要直接接受模型给出的第一个设计：先用 /architect 画两套形状，重大分歧上 /arena 跨模型竞标并嫁接亮点。',
+        '对外接口和共享库先写 README/教程（遵循 /technical-writing 的 Diátaxis 四象限），倒推代码实现。',
+        '/interrogate 对抗评审只保留“通过真实运行证明”的缺陷，杜绝纸上臆测风险。',
+      ],
+      prompt: '/poteto-mode we need an offline sync queue. /architect two distinct shapes first, settle open forks with prototypes, and let me review before coding.',
+      skills: ['architect', 'arena', 'interrogate', 'swarm', 'technical-writing', 'prototype', 'multi-phase-plan', 'visual-parity'],
+    },
+    sources: [
+      { label: '04-design.md', path: 'docs/guide/04-design.md', anchors: ['Settle the shape', 'Fan out attempts', 'Write the README first', 'Plan after the design settles'] },
+      { label: 'architect/SKILL.md', path: 'skills/architect/SKILL.md', anchors: ['Architect'] },
+      { label: 'arena/SKILL.md', path: 'skills/arena/SKILL.md', anchors: ['Phase A: Frame', 'Phase E: Graft'] },
+      { label: 'interrogate/SKILL.md', path: 'skills/interrogate/SKILL.md', anchors: ['Interrogate'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '为什么 pstack 刻意不设 Planning Skill？',
+        badge: '作者长文',
+        anchor: 'Plan after the design settles',
+        paragraphs: [
+          '几乎所有主流 Agent 工作流教程都在讲“先写一份详尽的 plan.md”，pstack 却在 README 里反其道而行：它故意不提供独立的规划技能。Lauren 在 04-design.md 里点出了最常见的两个设计误区：直接接受模型给的第一个方案，以及在没跑过一行代码前反复打磨一份纸面计划。',
+          '纸上长篇计划很容易制造“在推进”的假象，可真正棘手的接口边界、并发时序或布局手感，往往要代码跑起来才会暴露。对着一份没有代码背书的抽象文档做评审，评审员也只能凭空想象各种未必会发生的风险。',
+          '不过这里要补上一句社区作者 Matt Van Horn 提出的清醒对照：Lauren 敢跳过漫长的纸面规划，前提是她的仓库（例如 SpaceXSI 的 Dune 框架）已经有强类型、架构边界和验证技能兜底，改错了会立刻被环境拦住。如果手头是一个毫无护栏、改一处牵十处的老仓库，盲目照搬“完全不做计划直接写”，反而容易跑偏。pstack 的真实立场并不是“永不写计划”，而是“用原型把未知问题跑清楚，等形状定下来，最后再写带验收条件的分阶段清单（multi-phase-plan）”。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '先写 README，再写代码：用调用方视角倒推设计',
+        badge: '作者长文',
+        anchor: 'Write the README first',
+        paragraphs: [
+          '如果要做一个给其他模块或同事调用的共享包、CLI 或 API，pstack 推荐的做法是先写一份给真实使用者看的 README 或教程，再倒推实现。Lauren 在《Complete Guide Pt. 2》里讲过自己在 Dune 框架上的做法：先假想自己是一名疲惫的工程师，第一次上手这个包需要怎么配、怎么调，把教程写顺了，接口自然就顺了。',
+          '写完这份文档后，它马上就变成了一份具体的验收目标，Agent 写完实现可以逐段对照。如果文档本身要正式对外发布，可以点名用 /technical-writing 把关。它遵循 Diátaxis 四象限框架，把教程（Tutorial）、操作指南（How-to）、参考手册（Reference）和原理解释（Explanation）严格分开，防止一篇 README 既想教入门又想当参数字典，最后谁都看不懂。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '设计流程逐级升级：/architect → prototype → /arena 盲审嫁接',
+        badge: '仓库规范',
+        anchor: 'Phase A: Frame',
+        paragraphs: [
+          '并不是每次改动都需要大张旗鼓做设计，04-design.md 给了一条很务实的阶梯：',
+          '跨函数边界或改变数据所有权时，先跑 /architect。它会先追踪涉及的系统，再画出两套有实质差异的类型、签名和模块边界，选出“每份状态只有一个 Owner、每件事只有一种做法、调用方需要知道最少细节”的那套。有界面布局、交互手感或算法取舍拿不准，别在聊天里空谈，直接走 prototype 剧本在临时目录做出 2 到 3 个可切换的扔掉式原型，截图或录屏对照着挑。',
+          '遇到代价高、日后难返工的重大选型（比如缓存键格式、核心存储架构），就上 /arena。它分六步运转：Frame（定下 3–6 条具体可打分的 Rubric，候选者不看评分表只看任务）→ Fan out（把同一任务并行发给不同模型，如 Fable、Opus、Gemini，各自在独立 worktree 或临时目录作答）→ Cross-judge（请不同厂商的只读裁判盲评）→ Pick（通读每份方案，按条核对选出最易扩展的主干）→ Graft（从落选方案里挑出一两个真正出色的局部想法，按第一性原理手工揉进主干，绝不生硬粘贴）→ Verify（对合成结果跑真实核验）。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '/interrogate 实证挑刺、/swarm 切片覆盖与像素基线',
+        badge: '仓库规范',
+        anchor: 'Interrogate',
+        paragraphs: [
+          '很多新手容易把 /arena 和 /swarm 搞混，其实两者的分工很干脆：/arena 是让多个模型解同一道设计题，最后挑主干、嫁接亮点；/swarm 是把大任务切成独立分片（比如每个 package 跑一遍检查）、覆盖矩阵，或者按事先说好的规则多路竞速，每个 Worker 只报 PASS、ISSUES 或 BLOCKED，最后汇总成一份简明报告，不做挑主干和嫁接。',
+          '代码写完但不放心时，用 /interrogate 请多模型评审团挑刺。它最狠的一条规矩是：所有缺陷必须靠针对真实代码的运行结果来证明（比如失败测试、复现脚本或错误命令输出）。风格偏好、命名洁癖、或者“未来某天可能会出问题”的纸上猜想一律丢进 Dropped 列表不混在正文里，且评审员只报不改，把最终决定权留给你。',
+          '如果是跨多 PR 的大重构或 UI 迁移，等设计敲定后再走 multi-phase-plan 拆成一连串各自带验收证据的小 PR（记住：光“测试套件通过”不算证据）；迁移期间可以在 Prompt 里明写“bugs included（连旧 Bug 一起原样保留）”，避免顺手修 Bug 把新旧输出对比搞乱。视觉迁移还可配合 visual-parity 剧本，把基线截图当成唯一 Spec，用图像 Diff 验真，严禁偷偷修改基线截图凑绿灯。',
+        ],
+      },
+    ],
+    table: {
+      caption: '设计任务怎么选工具？按分歧与改动规模对照（依据 04-design.md）',
+      headers: ['当前场景', '首选工具 / 剧本', '核心产出', '关键规矩'],
+      rows: [
+        ['已写完的小改动，心里没底', '/interrogate', '只保留跑出实证的缺陷 + Dropped 清单', '只报不改，拒绝纸上臆测风险'],
+        ['跨模块边界、改变状态归属', '/architect', '两套不同类型/签名/边界方案', '单所有权、最少调用方知识'],
+        ['有开放问题（布局/耗时/手感）', 'prototype 剧本', '带切换器的临时原型 + 截图/计时', '用跑得起来的东西代替口头争论'],
+        ['高代价、难返工的关键选型', '/arena', '跨模型候选 + 跨厂商盲审 + 嫁接合成稿', '手工揉进落选亮点，绝不机械拼接'],
+        ['多包批量检查 / 模糊测试覆盖', '/swarm', '按分片汇总的 PASS / ISSUES / BLOCKED 报告', '用于切片覆盖与竞速，不做设计嫁接'],
+        ['设计已定，需跨多 PR 落地', 'multi-phase-plan', '每步自带运行证据的小 PR 清单', '合完即删，避免过期文档留仓库'],
+      ],
+    },
+    recalls: [
+      {
+        q: '同样是扇出多个子 Agent 并行，/arena 和 /swarm 各自适合什么任务？如果用反了会怎样？',
+        hint: '比较“同一道题求最优合成”与“切分范围求覆盖”。',
+        answer: '/arena 让多个模型解同一道设计或代码难题，经跨厂商盲审后选主干并嫁接落选亮点；/swarm 把大范围切成独立分片（如逐包检查或并发模糊测试），汇总单一状态报告。拿 /arena 去跑覆盖检查会浪费大量盲审和嫁接开销，拿 /swarm 去选架构则缺少横向评分与亮点融合。',
+      },
+      {
+        q: '为什么 /interrogate 坚持“只保留通过实际运行证明的缺陷”，并且不让评审员直接改代码？',
+        hint: '想想普通 AI Code Review 最常见的噪音来源。',
+        answer: '没有运行门槛的 AI 评审往往堆满风格挑刺和纸上假设，反而把真 Bug 淹没了；强制要求给出复现命令和真实失败输出能把噪音压到最低，同时单独保留 Dropped 列表供人类抽查。只报不改则避免多个评审员互相覆盖工作区或顺手引入新偏差。',
+      },
+      {
+        q: '做跨多 PR 的 UI 或库迁移时，为什么 04-design.md 建议在 Prompt 里加上“bugs included（连旧 Bug 一起保留）”？',
+        hint: '想想迁移阶段怎么验证“新旧等价”。',
+        answer: '如果迁移过程中顺手修掉旧 Bug，新旧系统的输出和截图就会不一致，评审者没法分辨差异是有意修复还是迁坏了。先把行为 1:1 迁完锁住基线，再单开 PR 修 Bug，每一步都清晰可验。',
+      },
+    ],
+    transfer: '挑一个你最近犹豫不决的接口或状态设计，先别写实现，试着只写半页“调用方视角的 README 示例”，或者用 /architect 让 Agent 给出两套完全不同的数据形状再对比优劣。',
+  },
+
+  {
+    id: 'ch07-build-anti-slop',
+    num: '07',
+    partId: 'part-2',
+    status: 'full',
+    title: '构建、防漂移与反 Slop 洁癖',
+    en: 'Build, Blast Radius & Comment Sicko',
+    skillsTag: '/tdd · /no-comments · /unslop · /blast-radius',
+    minutes: 18,
+    lead: '好代码靠类型和结构自己说清楚，不靠满屏 AI 注释硬撑。把构建纪律、远端影响排查和去 AI 味都卡在提交前。',
+    goal: '掌握四大日常构建剧本的科学纪律、务实 /tdd、构造式 TypeScript、/blast-radius 远端验真与 Comment Sicko / /unslop 清理规则。',
+    labId: 'comment-sicko',
+    illustration: {
+      src: './illustrations/09-comment-sicko.jpg',
+      alt: '反 Slop 洁癖与 Comment Sicko 信息图',
+      caption: '提交前三道清理：/blast-radius 查远端波及，/no-comments 派 Comment Sicko 砍废话注释，/unslop 与 /bro 去 AI 味。',
+    },
+    execCard: {
+      when: '日常修 Bug、做需求、重构、提速，以及提交 PR 前清理 AI 味代码与文案时。',
+      rules: [
+        '构建时的四条硬规矩：Bug 先复现、Refactor 先锁基线、Perf 先测瓶颈、Hillclimb 单变量改动赢留输滚。',
+        'Comment Sicko 只放行 5 类注释（许可/外部黑盒约束/prettier/公共 API 文档/Issue 链接），其余一律删或重构。',
+        '所有对外文本与回复过 /unslop，太拗口随时喊 /bro 说人话；大改动前用 /blast-radius 查 Diff 外的击穿点。',
+      ],
+      prompt: '/poteto-mode refactor parsing into one module, zero behavior change. record current outputs first, run /blast-radius, then /no-comments before opening the PR.',
+      skills: ['tdd', 'typescript-best-practices', 'blast-radius', 'no-comments', 'comment-sicko', 'unslop', 'bro'],
+    },
+    sources: [
+      { label: '05-build-and-clean.md', path: 'docs/guide/05-build-and-clean.md', anchors: ['Prompt each build playbook', 'Write the failing test first', 'Strip the comments'] },
+      { label: 'comment-sicko.md', path: 'agents/comment-sicko.md', anchors: ['Comment Sicko', 'Only these exceptions'] },
+      { label: 'no-comments', path: 'skills/no-comments/SKILL.md', anchors: ['No comments'] },
+      { label: 'unslop/SKILL.md', path: 'skills/unslop/SKILL.md', anchors: ['Unslop'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '五大日常构建剧本：先拿证据，再动代码',
+        badge: '仓库规范',
+        anchor: 'Prompt each build playbook',
+        paragraphs: [
+          '日常开发里最常跑的五个构建剧本（bug-fix、feature、refactoring、perf-issue、hillclimb），表面任务不同，骨子里守着同一条纪律：你只说清观察到的现象和边界，让剧本去卡证据门槛。',
+          '修 Bug（bug-fix）先稳定复现，没见到真实失败绝不改业务代码，假设被证伪立刻回滚；做新功能（feature）先定数据形状和不能破坏的旧行为；重构（refactoring）先录下当前真实输出当基线，先删冗余再动结构，证明行为零漂移；查性能（perf-issue）先测实打实的耗时 Profile，对症下药再过 /benchmark-checklist；持续刷指标（hillclimb）则冻结测量脚本，每次只改一个假设，赢了提交、输了回滚，绝不把没效果的改动留在分支上凑数。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '务实的 /tdd、TypeScript 纪律与 /blast-radius',
+        badge: '仓库规范',
+        anchor: 'Write the failing test first',
+        paragraphs: [
+          'pstack 里的 /tdd 一点也不教条。如果某个 Bug 有廉价清晰的本地测试路径，一句 /tdd implement 就够了：先写一个因目标原因必挂的最小测试，再写修复，最后复跑变绿。可如果为了凑单元测试非得搭一大堆脆弱的 Mock，/tdd 允许直接说明原因，改用更贴近真实路径的可执行命令验证。核心标准只有一个：哪个证据更能证明没坏，就用哪个。',
+          '改 TypeScript 项目时，可以顺手点名 /typescript-best-practices（它不会自动加载）。它把类型纪律落成具体写法：用判别联合表达互斥状态、在系统边界用 unknown 接输入再经 schema 解析成强类型、对语义不同的 ID 加品牌类型（Brand Types），把穷尽性检查交给编译器。',
+          '提交较大改动前，别只盯着当前 PR Diff 看。很多线上回归都发生在 Diff 之外：比如你改了一个公共函数的返回值边界，十个远端调用方里有一个隐式依赖旧行为。/blast-radius 专门跳出当前 Diff，顺着引用图把受影响的远端调用方找出来，并且用真实代码跑一遍证明它们没被击穿。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '走进 Comment Sicko：为什么 AI 最爱写废话注释？',
+        badge: '仓库规范',
+        anchor: 'Only these exceptions',
+        paragraphs: [
+          'AI 写完代码特别爱留三类注释：把代码再翻译一遍的旁白（“// increment counter”）、像墓碑一样留着的注释掉死代码，以及给自己凑合写法开脱的长篇辩解（“// IMPORTANT: do not remove, fine for now”）。更麻烦的是，写代码的 Agent 就像人类作者一样，总会替自己刚写的注释辩护。',
+          '所以 /no-comments 会派出一位专门的只读审查子 Agent：Comment Sicko（开场白固定是 Yes... Ha ha ha... Yes!）。它不写业务代码，只审 Diff 里的注释，手里只有一张 5 条豁免白名单：① 法律与许可头；② 外部依赖、平台或协议强加且我们改不了的非直觉行为；③ // prettier-ignore（以及确实有缺陷的纯样式 lint 豁免）；④ 定义公共 API 契约的文档注释；⑤ 指向代码无法表达的约束的 Issue 或 RFC 链接。',
+          '白名单之外的注释一律砍掉。尤其精彩的是它的 MUST KILL 机制：如果一条注释是在解释“我们自己代码里的反直觉坑”或者贴着 @ts-ignore、eslint-disable 掩盖安全检查，Comment Sicko 绝不帮你把注释改短凑合，而是直接删注释并把罪魁祸首的符号标上 MUST KILL，倒逼外层流程用重命名、提函数、强类型或重构把根因改明白；遇到声称“别删”的约束注释，则提示改成类型、测试或 Lint 规则。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '三道清洁分工：/deslop、/no-comments、/unslop 与 /bro',
+        badge: '仓库规范',
+        anchor: 'Strip the comments',
+        paragraphs: [
+          '05-build-and-clean.md 把提交前的清洁工作切得很清楚，三把刷子各扫各的尘：',
+          '第一把刷子是 /deslop（来自 cursor-team-kit，未装可用大白话替代），扫掉代码里的多余防御判断、死兼容路径和无关改动；第二把是 /no-comments（Comment Sicko），用没写过这段代码的新眼睛审注释、逼重构；第三把是 /unslop，专门清掉 PR 说明、Commit 信息、README 和对话回复里的 AI 写作腔——比如空洞赞美、滥用破折号连接、假对称句式和套话。你可以直接简写一句 /unslop the readme changes, no emdashes。',
+          '如果在讨论过程中 Agent 写了一大段术语正确但让人云里雾里的回复，直接回它四个字符：/bro。它会把上一条回复彻底去掉行话，按正常工程师面对面聊天的口吻重新说一遍。',
+        ],
+      },
+    ],
+    table: {
+      caption: 'Comment Sicko 注释生死判决表（依据 agents/comment-sicko.md）',
+      headers: ['注释类型', '示例', 'Comment Sicko 判决', '后续动作'],
+      rows: [
+        ['法律与许可头', '// Copyright 2026 ... MIT License', '放行（豁免 1）', '原样保留'],
+        ['外部黑盒约束', '// Safari 17 drops popover focus when ...', '核实仍在生效后放行（豁免 2）', '先查代码或 /why 确认确实是外部约束'],
+        ['公共 API 文档 / Issue 链接', '/** Parses ... */ 或 // See RFC-42', '放行（豁免 4 / 5）', '保留契约与外链'],
+        ['旁白 / 分隔线 / 注释掉的死代码', '// Step 2: loop over users', '直接删除', '删掉即可，靠清晰命名自解释'],
+        ['给自己代码的坑写长篇辩解', '// IMPORTANT: order matters here, do not touch', '删注释 + 标 MUST KILL', '用类型、顺序封装、测试或重构消除陷阱'],
+        ['压制真 Bug 检查的 lint/ts ignore', '// @ts-ignore / eslint-disable react-hooks', '删注释 + 标 MUST KILL', '修根因，绝不用 ignore 盖住问题'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 /no-comments 要单独派一个没写过代码的 Comment Sicko 子 Agent，而不是让刚写完代码的 Agent 自己删注释？',
+        hint: '想想作者心态和上下文惯性。',
+        answer: '刚写完代码的 Agent 会延续同一套推理惯性，天然倾向替自己写的注释和临时凑合辩护。换一个只读、只认 5 条豁免白名单的新子 Agent，不带历史包袱，才能客观砍掉废话注释并揪出需要重构的符号。',
+      },
+      {
+        q: '遇到一条写着“// IMPORTANT: 必须在 initCache 之后调用，否则偶发崩溃”的注释，Comment Sicko 会保留它还是删掉它？下一步该做什么？',
+        hint: '对照豁免白名单第 2 条：这是外部黑盒约束，还是我们自己代码的坑？',
+        answer: '这是我们自己代码里设计出的脆弱时序，不在 5 条豁免清单内。Comment Sicko 会删掉注释并把相关符号标为 MUST KILL，下一步不是把注释写短，而是通过架构或类型改造（例如把缓存实例作为必填参数传入，或用状态/工厂保证初始化顺序）让调用错根本编译不过。',
+      },
+      {
+        q: '代码清洁里 /deslop、/no-comments、/unslop 三者各自负责什么？',
+        hint: '分别对应代码冗余、注释与结构倒逼、自然语言文本。',
+        answer: '/deslop 清理代码里的多余防御、死兼容路径和无关改动；/no-comments 派 Comment Sicko 专门清理注释并用 MUST KILL 倒逼重构；/unslop 清理 PR 描述、README、Commit 和回复里的 AI 写作腔。',
+      },
+    ],
+    transfer: '打开你最近合入的一个 PR Diff，逐条对照上面的 5 类注释白名单审一遍：挑出 2 条本该靠改函数名、拆类型或加测试就能彻底删掉的注释，亲手把其中一条改掉。',
+  },
+
+  // ===================== PART III =====================
+  {
+    id: 'ch08-verification-infra',
+    num: '08',
+    partId: 'part-3',
+    status: 'full',
+    title: '验证即基础设施：手、眼与 Feature Map',
+    en: 'Verification Is All You Need',
+    skillsTag: '/create-verification-skill · /benchmark-checklist',
+    minutes: 22,
+    lead: '“能编译”不算证据，“Mock 单测绿了”也不算证据。给 Agent 配上手、眼和持续更新的功能地图，团队才敢真正放开速度。',
+    goal: '理解验证基础设施三件套（Verify Skill + 小 CLI + Feature Map）的设计原理，能区分文档漂移与产品回归，并用 /benchmark-checklist 识破虚假性能提升。',
+    labId: 'verification-proof',
+    illustration: {
+      src: './illustrations/03-hands-eyes-map.jpg',
+      alt: '验证即基础设施：手、眼与地图对比信息图',
+      kicker: '主题信息图 · 手、眼与物化地图',
+      caption: '左：蒙眼只报“能编译”的盲飞 Agent；右：配上手（CLI 杠杆）、眼（运行证据）和每天更新的 Feature Map，跑出靠得住的验证闭环。',
+      afterSectionIndex: 1,
+    },
+    execCard: {
+      when: '准备让 Agent 独立修 Bug、开发功能、做性能优化，或让非工程师也能安全提 PR 时。',
+      rules: [
+        '把项目验证技能当核心基建投入（甚至值得排 On-call），而不是一次性脚本。',
+        '用小 CLI 固化机械操作（Build the Lever），用 Feature Map 作物化记忆省 Token，并每日运行 /maintain-verification-skill 防过时。',
+        '任何数字（加速比、延迟、吞吐）汇报前必须过 /benchmark-checklist：没做真实功或测错瓶颈的数字比没测更危险。',
+      ],
+      prompt: '/create-verification-skill',
+      skills: ['create-verification-skill', 'maintain-verification-skill', 'benchmark-checklist', 'principle-prove-it-works', 'principle-explain-the-number', 'principle-build-the-lever'],
+    },
+    sources: [
+      { label: 'create-verification', path: 'skills/create-verification-skill/SKILL.md', anchors: ['Interview the repo', 'Create a verification skill'] },
+      { label: 'maintain-verification', path: 'skills/maintain-verification-skill/SKILL.md', anchors: ['Outcomes', 'Edit scope'] },
+      { label: 'benchmark-checklist', path: 'skills/benchmark-checklist/SKILL.md', anchors: ['Benchmark'] },
+      { label: 'feature-map-example', path: 'skills/create-verification-skill/references/feature-map-example/README.md', anchors: ['Baseline preconditions', 'Proof and skip reporting'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '为什么 Lauren 说“验证技能值得配 On-call 轮值”？',
+        badge: '作者长文',
+        anchor: 'Create a verification skill',
+        paragraphs: [
+          '在《The Complete Guide to pstack Pt. 1》里，Lauren 的观点很直接：工具箱里最重要的一项技能不是写代码、重构或架构，而是项目专属的验证技能（Verification Skill）。她认为这不该被当成“普通 Skill”，而是像 CI 或监控一样的关键基础设施（Critical Infrastructure）。',
+          '原因很直接：如果 Agent 改完代码只能说“tsc 通过了，我看逻辑没问题”，最后还得你亲自把应用跑起来点一遍，那你依然是整条流水线里唯一的瓶颈。反过来，一旦 Agent 有了“手和眼”，能自己启动干净实例、像真实用户那样点击输入、录屏截图、抓 Trace，再切到第二个只读页面核对数据是否真的写进去了，它就能自己反复试错，直到修好为止。',
+          '更深一层的杠杆在于全团队共用：一份维护良好的验证技能放在仓库里，新入职的工程师、甚至不会写代码的产品或运营同事，都可以让 Agent 改完并交出视频证据。你在验证基建上投入的一天，会持续乘以团队未来几千次 PR 的效率。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '验证基建三件套：驱动 CLI、隔离基线与物化地图',
+        badge: '仓库规范',
+        anchor: 'Baseline preconditions',
+        paragraphs: [
+          '运行 /create-verification-skill 时，它不会先扔给你十个问题，而是先“访谈代码库”，看清用户实际接触的是 Web UI、CLI/TUI、桌面端还是移动端，然后为之后进场的冷启动 Agent 准备好三样东西：',
+          '第一件是小型 CLI 杠杆（Small CLI），例如 control-notes doctor / snapshot / screenshot / browser click。pstack 的 Build the Lever 原则把分工切得很干净：机械操作（启进程、选空闲端口、建临时数据目录、抓 ARIA 快照、清场）全部写进经过测试的脚本代码里，把宝贵的推理判断留给模型，避免每个 Agent 每次都“从零重建世界”。',
+          '第二件是严格隔离的基线前提（Baseline Preconditions）：每次验证必须用一次性数据目录（如 /tmp/notes-verify-$RUN_ID）并校验版本号，绝不去捅开发者本地正在跑的实例，也不让并发验证互相污染状态。',
+          '第三件是 Feature Map（功能地图）：一组按用户功能拆分的 Markdown 菜谱，记录每个功能有哪些用户入口、用哪条精确 CLI 命令驱动、会看到什么可观察结果、有哪些容易踩的坑。Lauren 把它叫作“物化记忆（Materialised Memory）”：代码库本身才是唯一真相，Feature Map 只是提前整理好的快捷索引，帮冷启动的 Agent 省下成千上万探索 Token。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '技术栈的“不公平优势”与每日防腐维护',
+        badge: '作者长文',
+        anchor: 'Outcomes',
+        paragraphs: [
+          '在 Pt. 1 中，Lauren 还抛出了一个很反常识的观点：Agent 能否高效验证你的应用，重要到足以影响技术栈选型。Web 和 Electron 应用自带 Chrome DevTools Protocol（CDP），调试接口非常全，iOS 也有 Simulator；如果某个平台运行时像黑盒一样不好驱动，她宁愿专门写一个开发环境用的 Sidecar 调试工具，甚至换技术栈，来换取这种效率上的“不公平优势”。',
+          '不过 Feature Map 有个大毛病：代码一改，地图就会过时。Agent 又很信任它，过时的地图会直接把后面的 Agent 全带偏。',
+          '这就是为什么 pstack 专门配套了 /maintain-verification-skill，Lauren 甚至建议把它放进每日定时例程。这个维护技能有两条硬规矩：第一，它只允许修改验证技能自己的目录，严禁顺手改业务代码；第二，当真实应用行为和地图对不上时，必须严格区分“文档漂移（功能合理变了，更新地图）”与“产品回归（应用真的坏了，报错汇报，绝不允许篡改地图去迁就 Bug）”。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '戳穿假数字：/benchmark-checklist 七步盘问',
+        badge: '仓库规范',
+        anchor: 'Benchmark',
+        paragraphs: [
+          '性能排查里，Agent 最容易误导人的往往不是“压根没跑”，而是“跑出一个很好看、但没意义的数字”。例如：优化后快了 10 倍，结果查下去发现新代码悄悄提前 return 根本没干活；或者基准循环太短，测的全是进程冷启动而不是算法本身；或者在单次噪声下挑了最好看的一次报喜。',
+          'pstack 的 /benchmark-checklist（Lauren 参考了性能专家 Brendan Gregg 的方法）和 Explain the Number 原则要求 Agent 在信任或汇报任何数字前，必须逐项过审：',
+          '① 瓶颈在哪（CPU / 内存 / 锁 / I/O 还是外部限流）？② 真实做功了吗（校验输出正确性，排除跳过计算）？③ 环境调优与上限核对了吗（是不是撞到了并发/连接池上限）？④ 报错率是多少（最快的代码往往是立刻抛异常的代码）？⑤ 多次运行是否可复现？⑥ 基准和真实用户路径相关吗？回答不出“为什么快了这么多”，这个数字就不准进 PR。',
+        ],
+      },
+    ],
+    table: {
+      caption: '“假证据” vs “真证据”交付验收对照（依据 prove-it-works 与 feature-map-example）',
+      headers: ['证据等级', 'Agent 常见汇报话术', '为什么够 / 不够？'],
+      rows: [
+        ['❌ 0 级 · 静态臆测', '“我读了代码，类型检查和构建都通过了。”', '只证明语法合法，完全没证明运行时行为正确。'],
+        ['⚠️ 1 级 · 脆弱 Mock 单测', '“新增了单元测试并 mock 了数据库和网络，全绿。”', '只验证了测试作者的假设；内部实现一改就碎，真实集成边界一碰就炸。'],
+        ['⚠️ 2 级 · 仅看单一终态', '“我点了保存按钮，页面弹出了保存成功提示。”', 'Toast 弹出来不代表真正写入存储；刷新或重新打开可能数据丢失。'],
+        ['✅ 3 级 · 真实产物 + 二次核验', '“用隔离实例 CLI 走完创建流程，抓了动作前后 ARIA 快照与截图，并跳回列表重新打开确认持久化值。”', '真实驱动用户路径、动作与终态同证、读回第二个视图确认落盘，评审者可直接复跑。'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 Lauren 把 Feature Map 称作“物化记忆（Materialised Memory）”，并坚持每天运行 /maintain-verification-skill？',
+        hint: '想想数据库里的物化视图（Materialized View）与主表之间的关系。',
+        answer: '代码库本身才是唯一权威真相（主表），Feature Map 只是为帮冷启动 Agent 省去重复探索 Token 而提前算好的紧凑缓存（物化视图）。一旦代码演进，缓存就会过时；如果 Agent 盲信过时地图，就会走错入口或误判失败，因此必须定期核对源码和运行中的应用，保持同步。',
+      },
+      {
+        q: '运行 /maintain-verification-skill 时，发现真实应用已经不按地图里写的行为工作了，为什么严禁它顺手修改业务代码，也严禁盲目改写地图？',
+        hint: '区分“文档漂移”和“产品回归”两种完全不同的故障。',
+        answer: '维护技能只管验证体系诚实可靠，不该碰业务代码。行为不符有两种可能：一是产品按计划演进了（文档漂移），此时才更新地图；二是最近某个提交把功能改坏了（产品回归），此时必须如实报警。如果顺手把地图改成迁就 Bug，等于亲手把报警器拔了。',
+      },
+      {
+        q: '一个 Agent 做性能优化后兴奋地报告：“新版本把导出耗时从 1200ms 降到了 45ms，提速 26 倍！”按 /benchmark-checklist，你最先要盘问哪两个问题？',
+        hint: '“最快的代码往往根本没干活。”',
+        answer: '① 检查真实做功与错误率：45ms 返回的结果是否字节级/语义级完整，还是因为提前报错、缓存命中假象或跳过了关键步骤？② 检查瓶颈归因与可复现性：这 26 倍加速究竟消除了哪个具体的瓶颈（如 N+1 查询、主线程阻塞），多次重复测试的方差与基线环境是否一致？',
+      },
+    ],
+    transfer: '为你当前最核心的一个项目，手写一页极简的“单功能 Feature Map 草案”（选一个最常出 Bug 的核心流程，例如登录、创建订单或导出），写清 4 块：子功能 ID、真实用户入口、如何用脚本或 CLI 驱动并二次读回确认持久化，以及新人最容易踩的 2 个坑。',
+  },
+
+  {
+    id: 'ch09-formal-statechart',
+    num: '09',
+    partId: 'part-3',
+    status: 'full',
+    title: '测试够不到的地方：形式化验证与 /statechart',
+    en: 'Formal Verification & Visual Statecharts',
+    skillsTag: '/create-formal-verification-skill · /statechart',
+    minutes: 20,
+    lead: '单元测试只检查人想到的用例；形式化验证穷举范围内的一切状态交错，并用 /statechart 把最短反例路径画成人类一眼看懂的图。',
+    goal: '理解何时值得引入 TLA+ / Lean 4 形式化验证、/statechart 如何把 TLC 反例渲染为 Mermaid 图，以及如何防范“模型漂移导致的假绿证明”。',
+    labId: 'statechart-bugpath',
+    execCard: {
+      when: '涉及并发竞态、重试幂等、状态机流转、权限/资金不变量等“单测极难穷举、出 Bug 代价极高”的核心子系统。',
+      rules: [
+        '不要试图形式化整个仓库：只瞄准“Bug 代价最高、测试覆盖最弱”的那个隐式状态机。',
+        '用 /statechart 把 TLA+ 规范和 TLC 最短反例路径转成业务语义 Mermaid 图，让人类审核模型是否真符合预期。',
+        '代码变了但模型没同步是最危险的“假证明”，必须用 /maintain-formal-verification-skill 定期核对。',
+      ],
+      prompt: 'find all implicit state machines in this subsystem. use /create-formal-verification-skill to model the riskiest one in TLA+, and use /statechart to visualize its flows.',
+      skills: ['create-formal-verification-skill', 'maintain-formal-verification-skill', 'statechart'],
+    },
+    sources: [
+      { label: 'statechart/SKILL.md', path: 'skills/statechart/SKILL.md', anchors: ['TLA+ models', 'Pick the TLA+ chart', 'Lean 4 proofs'] },
+      { label: 'create-formal-verify', path: 'skills/create-formal-verification-skill/SKILL.md', anchors: ['Choose the target from the code', 'What makes it good'] },
+      { label: 'maintain-formal-verify', path: 'skills/maintain-formal-verification-skill/SKILL.md', anchors: ['Outcomes', 'Edit scope'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '单元测试的先天盲区：并发交错与隐式状态机',
+        badge: '仓库规范',
+        anchor: 'Choose the target from the code',
+        paragraphs: [
+          '哪怕一个模块的单元测试覆盖率超过 90%，线上依然会冒出“怎么也复现不出来的玄学 Bug”：两条重试请求恰好在租约过期前 1 毫秒同时落盘、任务取消和回调完成乱序到达、队列消费者重启后把同一条消息投递两次。原因很直白：单元测试只检查你提前想到的那几个场景，而并发事件有成千上万种交错顺序。',
+          '形式化验证干的是另一件事：在明确写出的边界范围内，让模型检查器或证明助手替你穷举每一种可能的执行顺序。2026 年 10 月 Lauren 发布 /create-formal-verification-skill 时就强调，她并不是要工程师把整套业务都写成数学公式，而是让 Agent 先扫描代码库里藏着的“隐式状态机”，挑出“一旦出 Bug 代价最高、测试又最难触达”的那一小块来做形式化检查。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '让问题决定工具：/create-formal-verification-skill 的七条标准',
+        badge: '仓库规范',
+        anchor: 'What makes it good',
+        paragraphs: [
+          '这个技能的原则是“让要证明的问题决定工具”：查事件顺序会不会撞出坏状态（竞态、死锁、重复执行），默认用 TLA+（TLC 模型检查器），任何编程语言都适用；查代码本身对所有输入是否满足内存安全、不溢出或数据结构不变量，优先用直接跑在源码上的验证器（比如 Rust 的 Kani）；如果某条属性必须在任意规模下成立、不能只靠有界检查，才动用 Lean 4 这类定理证明助手。',
+          '为了让冷启动的后续 Agent 和不懂 TLA+ 的同事都能信任这份检查，SKILL.md 定了七条硬标准：模型里每一步必须一一对应到真实源码的不可分割步骤；上线前必须拿一段故意改坏的源码证明它真的会挂（没见它挂过的检查什么也证明不了）；发现当前代码违背不变量时绝不许悄悄放宽条件凑通过，只能如实报告反例；必须写清覆盖了哪些文件和哪个 sync commit，方便之后核对是否脱节。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '/statechart：把机器反例翻译成人类一眼看懂的图',
+        badge: '仓库规范',
+        anchor: 'Pick the TLA+ chart',
+        paragraphs: [
+          '形式化工具一直难在团队里普及，很大原因是 TLA+ 的报错栈或 Lean 4 的 tactic 脚本只有原作者看得懂。pstack 里内置了超过 40 个文件的 /statechart 编译器，正是为了打通“机器证明”和“人类验收”之间这最后一米。',
+          '对于 TLA+ 模型，它调用 TLC 穷举所有状态，并要求 Agent 写一个 --view 视图模块：把冰冷的变量名翻译成业务语言（比如把 pc[1] 翻译成“租约持有中，待落盘”），把动作名翻译成操作者看得懂的事件（比如“网络重连失败”），最后输出一份控制在 20 条箭头左右的 Mermaid 状态图，把违背不变量的节点标红（breaks），顺带给出最短反例路径。对于 Lean 4 证明，它还会生成两张图：给非数学背景读者看的引理依赖图（lemmas.mmd）和带细节的证明树（proof.mmd），并由编译器硬性防作弊——视图模块绝不允许隐藏 sorry、失败步骤或自定义公理，一旦试图藏匿直接退出码 2 报错。',
+          '当状态图找到反例后，/statechart 还强制一步落地闭环：必须按反例路径的每一步去真实代码里复现一遍；如果真实代码压根跑不出这个 Bug，说明是模型建歪了，先修模型，绝不瞎改业务代码。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '最危险的绿灯：/maintain-formal-verification-skill 防假证明',
+        badge: '仓库规范',
+        anchor: 'Outcomes',
+        paragraphs: [
+          '在形式化验证里，比“检查挂了”更可怕的是“检查一直绿，但它描述的是三个月前的旧代码”。因为一次合并或重构悄悄改了代码里的原子步骤，模型没跟着改，TLC 照样每秒输出绿灯，给你一种“已经数学证明无 Bug”的虚假安全感。',
+          '/maintain-formal-verification-skill 就是专门治这个病的定期维护循环。它会对比 sync commit 到当前分支的所有改动（连同被重命名或搬家的函数），先依据真实源码更新模型（绝不按“怎样才能通过”去凑模型），再重跑检查，并给出四种明确判定：in sync（代码未影响模型且通过）、updated（模型已对齐新代码并通过，且用故意破坏测试证明它仍能抓错）、bug（模型对齐当前代码后抓出了真实缺陷，直接点名引入 Bug 的提交），或 blocked（明确说明卡在哪）。和验证地图维护一样，它只允许改模型和验证技能本身，严禁顺手改业务代码。',
+        ],
+      },
+    ],
+    table: {
+      caption: '形式化验证工具选型与维护判定速查（依据 create/maintain-formal-verification-skill 与 statechart）',
+      headers: ['维度', '场景 / 判定', '做法与硬约束'],
+      rows: [
+        ['工具选型 · TLA+ (TLC)', '并发交错、重试乱序、分布式锁、状态机不变量', '任意语言通用；用 --view 隐藏变量名，画出 ≤20 箭头的业务状态图'],
+        ['工具选型 · 代码验证器', '内存安全、整数溢出、解析器边界（如 Rust Kani）', '直接对源码验证有界输入，省去手写抽象模型的漂移成本'],
+        ['工具选型 · Lean 4', '需要在任意规模成立的数学/算法不变量', '/statechart 生成 lemmas.mmd + proof.mmd，严禁视图隐藏 sorry 或公理'],
+        ['维护结果 · in sync / updated', '模型与当前源码对齐且检查通过', 'updated 后必须做一次“故意破坏源码”演练，证实检查依然会挂'],
+        ['维护结果 · bug', '旧模型曾通过，对齐新代码后抓出反例', '如实报告旧通过属于过期假绿，附最短反例步骤与肇事提交号，不改业务代码'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 /create-formal-verification-skill 要求在交付前必须“故意改坏一次源码，亲眼看检查挂掉”？',
+        hint: '想想测试与形式化模型里最隐蔽的失效方式。',
+        answer: '一个从未挂过的形式化检查可能是空转、范围设错或条件写成了永真式，根本起不到保护作用。拿一段删掉关键检查或调换步骤的临时改动跑一遍，确认它能抓出违背并报出反例，再撤回临时改动，才能证明这道门禁真的有效。',
+      },
+      {
+        q: '为什么 Lauren 认为“模型没跟上代码更新，但检查依然显示绿灯”是形式化验证里最危险的状态？',
+        hint: '对比测试失败和虚假安全感带来的后果。',
+        answer: '检查挂了大家都会停下来排查；可一旦代码已经变了、模型还停留在旧版本，TLC 依然会给出绿灯，团队会误以为新代码经过了数学级保证，从而放行真正的并发或状态机 Bug。所以必须记录 sync commit 并定期跑 /maintain-formal-verification-skill。',
+      },
+      {
+        q: '用 /statechart 跑出一条 TLA+ 最短反例路径后，为什么不能立刻按图去改业务代码？',
+        hint: '回忆 statechart/SKILL.md 最后一行关于回放（replay）的要求。',
+        answer: '反例可能来自真实代码 Bug，也可能来自 TLA+ 模型把现实中不存在的步骤建模错了。必须先把反例里的每一步对应到真实代码里跑一遍测试或复现；只有真实代码确实复现出违背，才算真 Bug，否则应该先修正模型。',
+      },
+    ],
+    transfer: '在你的项目里找出一个最让人头疼的“隐式状态机”（例如支付回调、任务重试队列、离线草稿同步或认证刷新），用白纸写下一条你最怕被打破的不变量（例如“同一笔任务绝不能同时被两个 Worker 执行”），这就是你最适合引入 TLA+ 的第一个切入点。',
+  },
+
+  {
+    id: 'ch10-overnight-loops',
+    num: '10',
+    partId: 'part-3',
+    status: 'full',
+    title: '独立交付、过夜循环与内外双环自动化',
+    en: 'Independent Shipping, Overnight Loops & Outer Loop',
+    skillsTag: 'shipping · /show-me-your-work · /ketchup · benny',
+    minutes: 22,
+    lead: '写代码的 Agent 绝不能当自己的验收官。加上过夜契约、决策日志与外环自动化（Grok Bot / Benny），你睡觉时后厨也能照常运转。',
+    goal: '掌握独立验证合入（Ceiling & git patch-id）、过夜运行四要素契约、TSV 决策日志与早晨 /ketchup 巡检，并看懂 First/Last Mile 外环架构。',
+    labId: 'overnight-shipping',
+    execCard: {
+      when: '管理多 PR 叠栈交付、安排通宵自动化迁移，或搭建从 Slack 反馈到自动复现修复的外环流水线时。',
+      rules: [
+        '作者自测和 CI 变绿都不算最终放行：shipping 要求未写代码的独立云端验证 Agent 给 PASS，且只从栈底连续合入。',
+        '过夜契约四件套缺一不可：清晰目标 + 明确的结束条件 + 独立 Worktree 隔离 + 预授权与卡死逃生口。',
+        '外环（Grok Bot / Benny）负责 First Mile 收集实时上下文并触发例程，内环（Cursor Cloud Agents + pstack）负责 Last Mile 的修改和交付。',
+      ],
+      prompt: '/poteto-mode im going to bed. migrate every caller in a fresh worktree. done means zero old callers and all fixtures pass. keep a decision log. if stuck after 2h, stop and write up why.',
+      skills: ['shipping', 'babysit', 'autopilot-full', 'autonomous-run', 'figure-it-out', 'show-me-your-work', 'ketchup', 'benny', 'make-bot-ui'],
+    },
+    sources: [
+      { label: 'shipping.md', path: 'skills/poteto-mode/playbooks/shipping.md', anchors: ['Shipping', 'Land only the contiguous', 'Re-check that the verdicts'] },
+      { label: '07-overnight.md', path: 'docs/guide/07-overnight.md', anchors: ['The overnight contract', 'The morning audit', 'Let loops start themselves'] },
+      { label: 'show-me-your-work', path: 'skills/show-me-your-work/SKILL.md', anchors: ['The format'] },
+      { label: 'benny/README.md', path: 'automations/benny/README.md', anchors: ['benny'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '独立验收法则：shipping 的天花板与 git patch-id',
+        badge: '仓库规范',
+        anchor: 'Land only the contiguous',
+        paragraphs: [
+          '当你的 PR 叠成 4 层、5 层栈往前推，最容易失控的就是“谁来拍板合入”。shipping 和 autopilot-full 剧本立了一条铁律：写代码的 Agent 绝不能给自己的 PR 打 PASS，因为作者总会去验证“自己以为写出来的东西”；绿 CI 和普通 Bot 审批同样不算最终裁决，因为它们没像真实用户一样把应用跑一遍。每个 PR 必须由没写过这段代码的独立云端验证 Agent 跑真实控制技能，明确贴出 PASS、PASS+NOTES 或 FAIL。',
+          '合入顺序遵循严格的“栈底连续天花板（Ceiling）”规则：从最底层的未合 PR 往上数，遇到第一个没有 PASS 的 PR 就停下，它下面那一段才是本次允许合入的区间。哪怕第 4 层已经拿了 PASS，只要第 2 层还没过，第 4 层就必须等，因为它的代码依赖下面没合的改动；合入过程也只能从栈底逐个 squash 合入主干，并每次重新读回 PR 状态确认真的合进了主干（而不是还躺在 Merge Queue 里）。',
+          '还有一处非常老练的工程细节：底层 PR 合入后，上层 PR 必须 rebase 到新主干，这一步会改掉所有 Commit SHA。如果每次 rebase 都要重跑一遍昂贵的验证 Swarm，算力会直接爆炸。pstack 用 git patch-id 给补丁实际改动内容算指纹：只要 rebase 前后 patch-id 没变，说明补丁语义没变，之前的独立 PASS 裁决可以直接继承；一旦补丁内容变了，就必须重新验收。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '过夜循环四要素契约：别拿“跑 4 小时”当结束条件',
+        badge: '仓库规范',
+        anchor: 'The overnight contract',
+        paragraphs: [
+          '07-overnight.md 提醒得很清醒：在离开屏幕去睡觉前，必须先过四道信任自检——你亲手做过或盯着 Agent 跑通至少一次、Agent 手里已有验证技能和日志信号、每个阶段都能在达不到标准时叫停、你已经把过去反复出现的坑修成了工具或检查。四条没齐之前，老老实实盯着跑。',
+          '条件齐了，写一份过夜 Prompt 并不需要长篇大论，但四块内容缺一不可：① 会话授权（im going to bed 与 don\'t ask me before committing，防止半夜弹窗等你点确认）；② 可明确判对错的结束条件（done means zero old callers, all parser fixtures pass, old api deleted——千万别写“work on this for 4 hours”，时长不是结束条件，你醒来只会看到四小时毫无产出的折腾）；③ 独立 Worktree 隔离（fresh worktree off main，免得把你正在改的工作区弄乱）；④ 逃生口（if stuck after 2h, stop and write up why，宁可卡死诚实停下，也不要它通宵自作聪明放宽验收标准）。',
+          '如果是跨多轮迭代的大迁移，/poteto-mode 会自动走 /figure-it-out 先定好分阶段验收，再配合 Cursor 内置的 /loop 反复循环：每次只做一个最小改动、跑一次真实检查、有进展就提交、没进展就丢弃、每轮往日志写一行。如果中途你要关机或断网，只要告诉它准备暂停，pause-safely 剧本就会安全收尾或回退当前步骤，打好 WIP 断点并留下接力便签。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '早晨 2 分钟巡检：TSV 决策日志与 /ketchup',
+        badge: '仓库规范',
+        anchor: 'The morning audit',
+        paragraphs: [
+          '睡了一觉起来，没人愿意翻几千行聊天记录查 Agent 昨晚干了什么。pstack 准备了两套晨间审计工具，分工非常明确：',
+          '第一套是 /show-me-your-work 维护的 6 列单行 TSV 决策日志（decisions.tsv：时间、阶段、决策、理由、证据指针、结果），证据列只放 Commit 号或文件路径指针，不堆大段日志。早晨你问一句 /show-me-your-work catch me up on what you did last night，它在汇报之前还会先派一个不同模型家族的审查员交叉核对日志和对话转录，在回复末尾单列一段 Attention，把最值得你细查的疑点直接标出来——你审的是关键决策，而不是通读整晚流水账。',
+          '第二套是更轻的 /ketchup（只读不改任何文件）：用大白话告诉你离开后发生了哪些变化、附上产出截图或小图，最后单独列出所有等你拍板的事项（比如合入、审批或二选一），每一项都附上推荐选项、证据和风险，让你看这一条回复就能直接拍板。如果懒得读字，还有 /ketchup-video 可以渲染一段带字幕的简短幻灯片视频（输出在仓库外，不污染 Git）。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '走出编辑器：外环自动化、Grok Bot 思维与 benny',
+        badge: '作者长文',
+        anchor: 'Let loops start themselves',
+        paragraphs: [
+          '哪怕过夜循环跑得再顺，前面所有流程都还缺最后一环：得由人去敲下第一条指令。Lauren 在《First mile and last mile》和《用 Grok Bot 自动化一切》里，把整套系统拆成了内外双环：外环（First Mile）连接 Slack、Linear、邮件和用户评价，持续收集实时上下文、判断“该做什么”；内环（Last Mile）则交由独立云端机器上的 Cursor Cloud Agent 配上 pstack，完成复现、修复、模糊测试与验收合入。',
+          '她在《用 Grok Bot 自动化一切》里总结了四条很接地气的自动化心法：① 先分清目标和流程（填表、发邮件只是流程，促成解决或准确备货才是目标，别死守旧步骤）；② 让 Bot 反问你习以为常的隐含判断（比如邮件和系统时间冲突时听谁的），用几个真实踩坑案例提前推演；③ 尽量把业务数据数字化，并给不同系统里的同一对象配上一致的唯一 ID（订单号、工单号、邮箱），Bot 才能把投诉和后台记录串起来自己找根因；④ 用事件或定时 Routines 自动触发，把自己彻底挪出瓶颈位。',
+          'pstack 仓库里已经自带了一套休眠状态的落地样板：automations/benny/（对应她在 SpaceXSI 用的发布机器人 Sandcastle 思路）。它包含两个协作自动化：一个盯住 Slack 反馈频道做自动分诊，另一个拿着你的项目验证技能把确认的 Bug 复现出来，录好截图/视频证据，必要时顺手开一个最小草案修复。整条流水线守着两条底线：每一站都有权叫停（比如分诊判定是预期行为、复现不出来、或修改风险过高），而且每一站交接都附带真实运行证据。如果你自己用 Grok Bot，还可以用 /make-bot-ui 快速搭一个本地控制面板，点按钮通过 Webhook 唤醒 Bot，Sender Key 留在本地服务端，绝不暴露给浏览器。',
+        ],
+      },
+    ],
+    table: {
+      caption: '交付、过夜与外环工具分工总览（依据 shipping.md、07-overnight.md 与 benny）',
+      headers: ['环节', '对应工具 / 剧本', '核心防线'],
+      rows: [
+        ['PR 看护', 'babysit + watch-pr', '声明 drive / threads-only / check 模式，分诊 CI 与 Bugbot 线程'],
+        ['栈式独立合入', 'shipping / autopilot-full', '非作者云端验证 PASS + 栈底连续 Ceiling + git patch-id 防重复烧算力'],
+        ['半自动交人拍板', 'autopilot-stack', '跑完构建与独立验证全流程，但停在人工合入之前'],
+        ['通宵长程任务', 'autonomous-run + /figure-it-out + /loop', '四要素过夜契约：授权 + 明确结束条件 + Worktree 隔离 + 卡死逃生口'],
+        ['晨间审计与速览', '/show-me-your-work · /ketchup', '6 列 TSV 决策日志 + 跨模型 Attention 提示；只读汇报并列待拍板清单'],
+        ['外环事件触发', 'automations/benny · /make-bot-ui', '每站均可叫停（Stop the line）+ 站间交接只认真实截图/视频证据'],
+      ],
+    },
+    recalls: [
+      {
+        q: '在 4 层 PR Stack 中，PR #1 已 PASS、PR #2 还没过、PR #3 和 #4 都拿到了 PASS。按 shipping 剧本，这一轮最多能合哪几个 PR？如果 PR #4 其实不依赖 #2 怎么办？',
+        hint: '回忆 Ceiling（天花板）规则与独立迁到主干的要求。',
+        answer: '这一轮的天花板停在 PR #1，只能合 PR #1，#3 和 #4 必须等在 #2 后面。如果确认 #4 的代码既不含也不依赖 #2，可以把它单独移到主干分支，但合入前必须重新跑一遍独立验证，因为旧的 PASS 是在有 #2 和 #3 垫底的环境里跑出来的。',
+      },
+      {
+        q: '为什么 shipping 剧本要比较 git patch-id，而不是直接看 rebase 后的 Commit SHA？',
+        hint: '想想底层 PR 合入后，上层 PR rebase 会发生什么。',
+        answer: '链式 rebase 一定会改掉上层 PR 的 Commit SHA，哪怕代码内容一行没变。用 git patch-id 对比补丁实际内容的指纹，如果没变就能安全复用之前独立的 PASS 裁决，避免每次 rebase 都把昂贵的验证 Swarm 重跑一遍。',
+      },
+      {
+        q: '为什么说“帮我跑 4 小时优化一下代码”是一份必翻车的过夜 Prompt？缺了哪几样东西？',
+        hint: '对照过夜契约四要素。',
+        answer: '时长不是可检验的结束条件，“优化一下”也没有明确对错标准，Agent 要么瞎改 4 小时，要么随便宣布完成。合格的过夜契约必须写清：可判对错的结束条件（如指标或全部用例通过）、独立 Worktree 隔离、免确认提交授权、决策日志，以及卡死后的停止逃生口。',
+      },
+    ],
+    transfer: '试着为自己仓库里一个“步骤明确但很枯燥的批量任务”（例如升级某个依赖接口或清理废弃配置）写一段不超过 5 行的标准过夜契约，先在白天开着窗口用独立 Worktree 跑通一次，并读一遍它写出的 decisions.tsv。',
+  },
+
+  // ===================== PART IV =====================
+  {
+    id: 'ch11-principles',
+    num: '11',
+    partId: 'part-4',
+    status: 'full',
+    title: '24 条工程原则：对话中途打方向盘',
+    en: 'Steer Mid-Task with 24 Principle Names',
+    skillsTag: '24 × principle-*',
+    minutes: 18,
+    lead: '原则不是拿来背诵或斜杠调用的。发现 Agent 跑偏时，喊出一个精准原则名，比写三段说教管用十倍。',
+    goal: '熟记五大类 24 条原则的触发信号，学会在对话中途用一句话精准纠偏并验收原则是否真的改变了决策。',
+    labId: 'principle-steer',
+    execCard: {
+      when: '看到 Agent 正在套兼容层、连续两次修同一门禁失败、盲目加文件锁或只看编译通过就宣称完成时。',
+      rules: [
+        '不要输入 /principle-xxx，直接自然语言点名（如 "use subtract before you add"）。',
+        '核对 Agent 的回复：只喊原则名却说不出“它改变了哪个具体决策”，就是敷衍贴标签。',
+        '五大类各抓一条高频王牌：先减后加、领域建模、拿出真证据、护住上下文、编码进结构。',
+      ],
+      prompt: 'use attack the premise. two fixes failed the same check—write down our shared assumption and test it directly before editing code again.',
+      skills: ['docs/guide/08-principles.md', 'principle-laziness-protocol', 'principle-attack-the-premise', 'principle-subtract-before-you-add'],
+    },
+    sources: [
+      { label: '08-principles.md', path: 'docs/guide/08-principles.md', anchors: ['Steering in practice', 'The 24, briefly'] },
+      { label: 'attack-the-premise', path: 'skills/principle-attack-the-premise/SKILL.md', anchors: ['Attack the Premise'] },
+      { label: 'subtract-before-add', path: 'skills/principle-subtract-before-you-add/SKILL.md', anchors: ['Subtract Before You Add'] },
+      { label: 'separate-shared-state', path: 'skills/principle-separate-before-serializing-shared-state/SKILL.md', anchors: ['Separate'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '怎么用原则打方向盘：点名，然后验收它改了什么',
+        badge: '仓库规范',
+        anchor: 'Steering in practice',
+        paragraphs: [
+          '打开 pstack 的 skills/ 目录，你会看到 24 个以 principle- 开头的子目录。新手很容易犯一个错：试图把它们当成斜杠命令（/principle-xxx）一条条去敲，或者企图第一天就全背下来。',
+          '其实这 24 条原则的用法要轻得多：每当你启动多步任务时，/poteto-mode 已经扫过它们的索引，遇到命中触发条件的就会按需读入。它们对你最大的价值，是在对话中途当“方向盘”。每个原则名背后都对应着一整套 Agent 已经读过的具体规则，所以你看到它开始跑偏时，直接用自然语言点名一句（比如 use subtract before you add 或 apply prove it works），比现场打三段长篇大论说教精准得多。',
+          '这里有一条防敷衍的验收规矩：pstack 要求 Agent 在最终回复里点名每条用上的原则时，必须紧跟着写清楚“这条原则具体改变了哪一个决定”。如果它只在结尾贴了一句“我遵循了 Laziness Protocol”，却说不出到底删了什么或省掉了哪层抽象，那就是纯贴标签，没真正生效。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: 'Core 10 条：控范围、拆前提、造杠杆',
+        badge: '仓库规范',
+        anchor: 'The 24, briefly',
+        paragraphs: [
+          'Core 类占了 10 条，管的是“该做多少”和“什么时候推倒重想”。平时最常救场的四条王牌是：',
+          'Laziness Protocol（懒惰协议）偏向删代码和最小改动，阻止 AI 为了假想的未来需求加抽象层；Subtract Before You Add（先减后加）专门治“往三个旧适配器外面再套第四个适配器”的毛病，要求先删死代码再盖新楼；Attack the Premise（质疑前提）规定基于同一假设的两次修复如果连续挂在同一检查上，立刻停手把共享前提写出来单独验证，禁止第三次盲修；Build the Lever（造杠杆）则要求只要步骤可重复机械执行，就写成脚本、Codemod 或 CLI，把模型算力留给判断，脚本本身也是评审者能直接复跑的证据。',
+          '其余六条同样直指常见痛点：Foundational Thinking（先定核心数据结构和共享边界再写逻辑）、Redesign from First Principles（假设新需求第一天就在，别打补丁）、Minimize Reader Load（折叠单调用方包装器，减少跳来跳去读代码的负担）、Outcome-Oriented Execution（重写直接收敛到终态，不维护注定要扔的过渡兼容层）、Experience First（用户顺手优先于实现省事）、Exhaust the Design Space（没先例时先做 2–3 个竞争原型再选）。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: 'Architecture 6 条与 Verification 5 条：结构与证据两道闸',
+        badge: '仓库规范',
+        anchor: 'Separate',
+        paragraphs: [
+          'Architecture 6 条决定了代码库能不能承受高并发 AI 写入：Model the Domain（用状态机、判别联合或注册表取代散落的 if/else）、Boundary Discipline（只在外部边界做防御校验，内部信任强类型）、Type System Discipline（让非法状态过不了编译）、Make Operations Idempotent（重跑或中途崩溃都能安全收敛到同一终态）、Migrate Callers Then Delete Legacy APIs（同波次迁完调用方立刻删旧接口），以及 Separate Before Serializing Shared State（两个并发执行者要写同一分支或文件时，先各自给独立 Worktree 或目录消除共享，别动不动上文件锁）。',
+          'Verification 5 条则卡死“什么才算真的做好了”：Prove It Works（跑真实产物，不拿编译日志凑数）、Fix Root Causes（一路追回第一次出错的源头，不贴创可贴）、Sequence Work into Verifiable Units（把大改动拆成每步都能单独验绿的小单元）、Test Behavior, Not Implementation（测外部可观察行为，不锁死内部实现细节）、Explain the Number（任何加速比或延迟数字汇报前先说清瓶颈是什么、有没有测错对象）。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: 'Delegation 2 条 + Meta 1 条：让多 Agent 和系统越用越顺',
+        badge: '仓库规范',
+        anchor: 'Attack the Premise',
+        paragraphs: [
+          '最后三条管的是协作纪律和长期复利。Delegation 两条撑起了 pstack 的多 Agent 效率：Guard the Context Window 要求把读大文件、扫日志和多路探索全派给子 Agent，主会话里只留精简摘要和文件指针，防止上下文被塞满降智；Never Block on the Human 规定凡是可逆的工程选择直接做完把结果摆到你面前，让你事后纠偏，只有不可逆的写操作才停下来问你。',
+          '压轴的 Meta 原则只有一条：Encode Lessons in Structure（把教训写进结构）。一旦发现自己在对话里第二次写下同一条文字提醒，别再扩写 Prompt，直接把它变成 Lint、类型约束、元数据标记或校验脚本（也就是第 02 章的 /correct）。',
+          '记住 08-principles.md 结尾那句大实话：别死记这份清单。先粗看一遍有个印象，下次真正撞见 Agent 干蠢事时回来翻出一个最贴切的名字喊出来，用过两次，这套词表就自然长在你嘴边了。',
+        ],
+      },
+    ],
+    table: {
+      caption: '五大类 24 条工程原则高频纠偏速查（依据 docs/guide/08-principles.md）',
+      headers: ['你看到的跑偏症状', '直接点名的原则', '它会扭转的动作'],
+      rows: [
+        ['准备往旧兼容层外面再套一层新适配器', 'Subtract Before You Add', '先删掉废弃适配器和死代码，再设计新结构'],
+        ['基于同一猜测连续修两次还是挂同一个报错', 'Attack the Premise', '停止第三次盲修，把隐含前提写下来直接验证'],
+        ['两个并行任务要往同一个分支/文件里写，准备加锁', 'Separate Before Serializing Shared State', '先给每个任务分独立 Worktree 或目录，消灭共享'],
+        ['说“编译通过了，代码看着没问题”就准备交差', 'Prove It Works', '启动真实应用/命令跑出实际产物并展示结果'],
+        ['把几千行日志直接倒进主对话窗口里自己翻', 'Guard the Context Window', '派子 Agent 消化原始日志，主对话只留结论与指针'],
+        ['每改一个小文件名都要弹窗问“这样可以吗”', 'Never Block on the Human', '可逆决定直接做完汇报，仅在不可逆操作前停步'],
+        ['你第二次在聊天里手打同一条规范提醒', 'Encode Lessons in Structure', '立刻转成 Lint、类型检查或脚本，不再靠文字提醒'],
+      ],
+    },
+    recalls: [
+      {
+        q: '如果 Agent 在回复结尾写了“本次应用了 Laziness Protocol 和 Prove It Works”，你怎么快速判断它是真用上了还是随口贴标签？',
+        hint: '回忆 08-principles.md 对原则引用的验收标准。',
+        answer: '看它有没有紧跟着说清“每条原则具体改变了哪个决策”。真用上了就会指出“因为 Laziness Protocol 删掉了原本打算加的抽象工厂，因为 Prove It Works 跑了真实导出命令并附上输出”；说不出具体改变了什么决定，就是敷衍贴标签。',
+      },
+      {
+        q: 'Agent 连续两次改代码修同一个失败的集成测试都没过，正在准备试第三种补丁。这时候最该喊哪条原则？它会怎么改变下一步？',
+        hint: '在 Core 10 条里找专门治“同一前提连败两次”的那条。',
+        answer: '喊 Attack the Premise（质疑前提）。它会强制 Agent 停下第三次盲修，把前两次修复共同依赖的隐含假设写出来，先设计一个最小实验直接验证这个假设本身是不是错了。',
+      },
+      {
+        q: '当两个并行子 Agent 都要更新同一个配置文件时，为什么 Separate Before Serializing Shared State 反对一上来就写文件锁？',
+        hint: '比较“消除共享”与“管理共享”的复杂度。',
+        answer: '加锁引入了锁超时、死锁、脏释放和等待瓶颈；多数情况下把输出拆成各自独立的文件、目录或 Worktree，最后统一合并，直接就把竞争条件消灭了。只有单一共享写者确实是业务不变量时，才需要串行协调。',
+      },
+    ],
+    transfer: '下次你在写代码时，只要发现 Agent 出现了“想加多余兼容层”“连修两次还挂”或“只看编译通过就说完成了”中的任意一种情况，克制住写长段纠偏的冲动，试着用 1 句话点名对应的英文原则并追问它改了哪个决定。',
+  },
+
+  {
+    id: 'ch12-make-it-yours',
+    num: '12',
+    partId: 'part-4',
+    status: 'full',
+    title: '把 pstack 变成你的：定制、复盘与盲测进化',
+    en: 'Make It Yours, Reflect & Blind Evals',
+    skillsTag: '/automate-me · /reflect · eval · 避坑清单',
+    minutes: 15,
+    lead: 'poteto-mode 只是 Lauren 的风格。从小做起，从你的聊天记录长出自己的 mode，并且记住：好 Skill 应该越改越短。',
+    goal: '会用 /automate-me 提炼个人工作流、用 /reflect 把会话教训写进现有 Skill、用 eval 盲测验证 Skill 改动，并避开 10 大常见误区。',
+    labId: 'skill-diet',
+    execCard: {
+      when: '用顺手 pstack 准备定制个人风格，或者想给团队整理自己的 Skill 并验证它是否真的有效时。',
+      rules: [
+        '不要第一天就背完 59 个 Skill：同一类失败出现两次，才值得做成工具或 Skill。',
+        '好 Skill 会随着模型变强越改越短：把机械命令下沉到 CLI，只保留流程骨架和判断门槛。',
+        '改完 Skill 别凭感觉说“变好了”，用 eval 剧本做盲测对比。',
+      ],
+      prompt: '/automate-me',
+      skills: ['automate-me', 'reflect', 'authoring-a-skill', 'eval', 'docs/guide/10-recipes-and-pitfalls.md'],
+    },
+    sources: [
+      { label: '09-make-it-yours.md', path: 'docs/guide/09-make-it-yours.md', anchors: ['Generate your own mode', 'Capture a session\'s lessons', 'Test a skill change blind'] },
+      { label: '10-recipes-and-pitfalls.md', path: 'docs/guide/10-recipes-and-pitfalls.md', anchors: ['The pitfalls'] },
+      { label: 'automate-me/SKILL.md', path: 'skills/automate-me/SKILL.md', anchors: ['Automate me'] },
+      { label: 'eval.md', path: 'skills/poteto-mode/playbooks/eval.md', anchors: ['Eval'] },
+    ],
+    sections: [
+      {
+        id: 'sec-0',
+        title: '从小做起：用 /automate-me 长出你的 <your-name>-mode',
+        badge: '仓库规范',
+        anchor: 'Generate your own mode',
+        paragraphs: [
+          '09-make-it-yours.md 开头就说得很实在：poteto-mode 只是 Lauren 个人的工作习惯，它底层的路由、剧本和模型角色机制，换上你的风格照样运转。刚上手时别试图第一天就装满几十个自定义 Skill，更不用强迫自己照搬全部 59 个命令：先用大白话干活，盯住 Agent 在哪里反复摔跤，同一类失败出现两次，再动手写成检查或 Skill。',
+          '当你用了一阵子，想把自己的偏好固化成专属模式时，不用坐在空白文档前硬写“我喜欢什么风格”，直接跑 /automate-me。它会去翻你在当前工作区近期的聊天转录，自己挖出你反复强调的偏好（回复风格、怎么派活、怎么验收、代码和文案洁癖），先列出来向你确认哪些真是你的习惯，再通过内置的 create-skill 流程生成 .cursor/skills/<your-name>-mode/SKILL.md，顺手过一遍 /unslop，最后在独立 Worktree 里开一个 PR 让你像审代码一样审阅。',
+          '过一两个月你的习惯变了，还可以跑增量更新（/automate-me update my mode skill with everything since its last edit）：它只翻上次修改之后的聊天记录，没矛盾的规则原样保留，有新证据的才修订，不会把你调教好的模式全推倒重写。',
+        ],
+      },
+      {
+        id: 'sec-1',
+        title: '/reflect 与 /correct 分工：改 Skill 还是改仓库？',
+        badge: '仓库规范',
+        anchor: 'Capture a session\'s lessons',
+        paragraphs: [
+          '一次任务踩了大坑、折腾了半天才修好，收尾时顺手跑一句 /reflect。它会重读当前会话转录，筛出那些“真正会改变未来 Agent 决策”的长期教训，由评审团分进 Accepted、Rejected 和 Backlog 三档，等你点头后再改成对现有 Skill 的精确修改。09-make-it-yours.md 有一句非常克制的提醒：一次奇怪的偶发事故只是轶事，不是规则，只有真的会改变以后做法的提案才值得批准。',
+          '平时很容易把 /reflect 和 /correct 用混，其实两者的落点一清二楚：/reflect 改的是 Skill（让 Agent 下次思考和流程更稳），/correct 改的是代码库本身（加架构边界、强类型或 Lint，让错代码根本写不出来）。另外记住一条防漂移铁律：千万别在干业务任务做到一半时顺手去改 Skill。夹在业务 PR 里的 Skill 修改既不好审也没法做评测，应该记下来，单开一个干净 PR 去改。',
+        ],
+      },
+      {
+        id: 'sec-2',
+        title: '为什么强模型时代，好 Skill 应该越改越短？',
+        badge: '作者访谈',
+        anchor: 'Test a skill change blind',
+        paragraphs: [
+          '在 Matt Pocock 的访谈里，Lauren 分享了一个和很多人直觉相反的经验：她维护 pstack 越久、底层模型越强，她的 SKILL.md 反而写得越短（pstack 里超过一半的 Skill 正文不到 20 行）。',
+          '背后的拆解方法很干净：把所有机械重复的命令参数、端口选择和抓取步骤下沉到经过测试的 CLI 脚本里（Build the Lever）；把能自动拦截的代码红线下沉到强类型和 Lint 规则里（Encode Lessons in Structure）；最后留在 SKILL.md 里的，只剩下真正需要模型做判断的流程骨架和验收门槛。面向 Agent 写的文字门槛其实比面向人写的更高，因为废话不仅占上下文，还可能被未来的某个 Agent 当成死指令照办。所以写新 Skill 别徒手写 Markdown，走 authoring-a-skill 剧本校验 frontmatter、跨文件链接和语气清晰度。',
+        ],
+      },
+      {
+        id: 'sec-3',
+        title: '用 eval 盲测验证改动，并避开全书高频坑',
+        badge: '仓库规范',
+        anchor: 'The pitfalls',
+        paragraphs: [
+          '修改一个 Skill 会影响接下来几百次会话，但单凭肉眼读着“更顺眼了”根本说明不了模型真的表现更好。而且针对某一次糟糕会话临时打的补丁，极易过拟合那一次场景，改着改着 Skill 就跑偏了。',
+          'pstack 里的 eval 剧本就是拿来做对照实验的，它专门防一个隐蔽陷阱：观察者效应（Observer Effect）。一旦 Agent 意识到自己正在参加考试，行为就会变样。所以 eval 会把新旧两版 Skill 放进干净、去标识化的目录，给它们看起来完全正常的真实任务，全文绝不出现“eval”或“candidate”字眼，也不让候选者知道对方的存在；最后由一位盲审裁判按中性标签打分，并且按候选者实际读过的文件来核对它是不是真照流程走了，而不是光听它嘴上自夸。哪怕这样，Lauren 还是叮嘱：自己一定要亲眼读完两份产出；如果你不同意裁判的打分，先怀疑评分表写歪了，别先怀疑自己的工程判断。',
+          '合上全书之前，10-recipes-and-pitfalls.md 里那 14 条常见坑几乎可以浓缩成一句话：别在 Prompt 里列 Skill 顺序和主观猜测、别接受第一个设计、别拿没代码背书的纸面计划做对抗评审、别把并发 Agent 塞进同一个 Worktree、别在验证闭环跑通前开过夜循环，也永远别拿“构建绿了”当完成证据。习惯是从用出来的，不是从读出来的，挑一条小任务，现在就敲下你的第一条 /poteto-mode。',
+        ],
+      },
+    ],
+    table: {
+      caption: '让系统越用越顺的四件进化工具与全书高频避坑（依据 09/10 指南）',
+      headers: ['进化动作', '对应工具 / 剧本', '常见反模式（避坑）'],
+      rows: [
+        ['提炼个人风格', '/automate-me（支持增量更新）', '第一天就徒手写一份 200 行超级模式文档'],
+        ['记下本次会话教训', '/reflect（三档筛选 + 人工批准）', '干业务任务做到一半顺手改 Skill；把偶发个例写成永久规则'],
+        ['堵死重复错误', '/correct（架构 → 类型 → Lint → 测试）', '继续往 AGENTS.md 里加警告句子，或靠人每次 Review 拦住'],
+        ['编写或精简 Skill', 'authoring-a-skill + CLI 下沉', '徒手写 SKILL.md 漏 frontmatter；把机械命令全塞进 Prompt'],
+        ['验证 Skill 改动效果', 'eval 盲测剧本', '在测试 Prompt 里写“这是一次评测”，或凭肉眼感觉直接合入'],
+      ],
+    },
+    recalls: [
+      {
+        q: '为什么 eval 盲测剧本严格禁止在候选 Agent 的任务目录和提示词里出现“eval”或“candidate”这类字眼？',
+        hint: '想想“观察者效应（Observer Effect）”。',
+        answer: '一旦模型察觉自己在接受评测，会刻意表现得更谨慎或迎合评分习惯，导致评测分数虚高、到了日常真实会话却照样出错。只有把任务包装成完全自然的真实开发场景、隔离对照组并盲审打分，并且按实际读取的文件核对流程执行，测出的结论才靠得住。',
+      },
+      {
+        q: '同样是从踩坑里学东西，/reflect 和 /correct 的核心区别是什么？为什么不能在修业务 Bug 的同一个 PR 里顺手改 Skill？',
+        hint: '分别看修改对象（Skill vs 代码库）与评审/评测的独立性。',
+        answer: '/reflect 从单次会话里提炼流程经验，修改的是 Skill；/correct 从历史提交和回滚里归类重复错，修改的是代码库本身的架构、类型或 Lint。把 Skill 改动混进业务 PR 会让评审者忽略规则变化，也没法单独跑 eval 验证它是否真的带来提升，必须拆成独立 PR。',
+      },
+      {
+        q: '你手里有一份 80 行长的自定义 Skill，既写了启动服务的 shell 参数、又写了命名规范、又写了三步检查流程。按 pstack 的“好 Skill 越改越短”原则，应该怎么拆分瘦身？',
+        hint: '三条去向：CLI 脚本、Lint/类型检查、精简 Skill 骨架。',
+        answer: '把固定的服务启动、端口选择和抓取参数抽成一个经过测试的小型 CLI 脚本；把可机械判断的命名或代码规范下沉到 Lint 或类型检查；SKILL.md 里只留需要模型做判断的三步骨架和验收门槛，通常 15–25 行就能写得更清楚。',
+      },
+    ],
+    transfer: '挑一条你目前项目里最啰嗦的提示词模板、Cursor Rule 或自定义 Skill，动手做一次“瘦身手术”：把其中一条硬规矩挪进 Lint/测试，把一串重复命令写进脚本，看看正文能不能砍掉一半以上。',
+  },
+];
+
+export function getChapterById(id) {
+  return CHAPTERS.find((c) => c.id === id) || CHAPTERS[0];
+}
