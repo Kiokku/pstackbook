@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { KubaiIcon } from './Icons';
 import GlossaryText from './GlossaryText';
@@ -29,6 +29,24 @@ export default function ChapterView({
   const idx = CHAPTERS.findIndex((c) => c.id === chapter.id);
   const prevCh = idx > 0 ? CHAPTERS[idx - 1] : null;
   const nextCh = idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+
+  useEffect(() => {
+    const urls = [nextCh?.illustration?.src, prevCh?.illustration?.src].filter(Boolean);
+    if (!urls.length) return;
+    const preload = () => {
+      for (const u of urls) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = u;
+      }
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(preload, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(preload, 350);
+    return () => clearTimeout(t);
+  }, [prevCh?.illustration?.src, nextCh?.illustration?.src]);
 
   // One shared Set per chapter render so each glossary term only turns into an inline popover on its first appearance
   const seenTerms = useMemo(() => new Set(), [chapter.id, readMode]);
@@ -99,6 +117,7 @@ export default function ChapterView({
           {/* Hero Banner Illustration — primary visual entry paired directly with chapter title */}
           {chapter.illustration && (
             <IllustrationFigure
+              key={chapter.illustration.src}
               variant="banner"
               src={chapter.illustration.src}
               alt={chapter.illustration.alt}

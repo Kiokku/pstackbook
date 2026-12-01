@@ -433,6 +433,7 @@ function App() {
 
           {route.view === 'chapter' && currentChapter && (
             <ChapterView
+              key={currentChapter.id}
               chapter={currentChapter}
               forcedSourcePath={forcedSourcePath}
               onClearForcedPath={() => setForcedSourcePath('')}
