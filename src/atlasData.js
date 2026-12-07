@@ -1,5 +1,5 @@
-// Complete 5-dimension index of pstack v0.15.49 (59 skills, 22 playbooks, 2 agents, 1 automation, 6 mental models)
-// Plus ~55 bilingual glossary terms & copyable prompt recipes.
+// Complete 5-dimension index of pstack v0.15.51 (60 skills, 22 playbooks, 2 agents, 1 automation, 6 mental models)
+// Plus ~40 bilingual glossary terms & copyable prompt recipes.
 
 export const MENTAL_MODELS = [
   {
@@ -96,8 +96,9 @@ export const SKILLS_CATALOG = [
   { name: 'ketchup-video', group: '洁癖与审计', chapterId: 'ch10-overnight-loops', path: 'skills/ketchup-video/SKILL.md', summary: '在 /ketchup 基础上渲染带字幕的短幻灯片汇报视频（输出到仓库外）。' },
   { name: 'show-me-your-work', group: '洁癖与审计', chapterId: 'ch10-overnight-loops', path: 'skills/show-me-your-work/SKILL.md', summary: '面向长耗时或无人值守任务的 TSV 决策日志（时间/阶段/决策/理由/证据指针/结果）。' },
 
-  // Evolution, Customization & Outer Loop (4)
-  { name: 'correct', group: '进化与外环', chapterId: 'ch02-gardener-pyramid', path: 'skills/correct/SKILL.md', summary: '扫描历史提交与回滚，归类重复犯错，按架构→类型→Lint→测试→文档的最高杠杆永久根除。' },
+  // Evolution, Customization & Outer Loop (5)
+  { name: 'correct', group: '进化与外环', chapterId: 'ch02-gardener-pyramid', path: 'skills/correct/SKILL.md', summary: '自底向上扫描历史提交与回滚，归类重复犯错，按架构→类型→Lint→测试→文档的最高杠杆永久根除。' },
+  { name: 'no-prose', group: '进化与外环', chapterId: 'ch12-make-it-yours', path: 'skills/no-prose/SKILL.md', summary: '自顶向下审计 AGENTS.md、规则与技能散文：能硬编码的先下沉为代码与检查，剩余文本跑 3 组盲测消融，不达标一律删除。' },
   { name: 'reflect', group: '进化与外环', chapterId: 'ch12-make-it-yours', path: 'skills/reflect/SKILL.md', summary: '复盘当前会话，由三模型评审把长期有用的教训写成对现有 Skill 的具体修改。' },
   { name: 'automate-me', group: '进化与外环', chapterId: 'ch12-make-it-yours', path: 'skills/automate-me/SKILL.md', summary: '挖掘你近期聊天记录中的真实习惯，生成专属 <your-name>-mode 技能并开 PR。' },
   { name: 'make-bot-ui', group: '进化与外环', chapterId: 'ch10-overnight-loops', path: 'skills/make-bot-ui/SKILL.md', summary: '构建通过 Webhook 唤醒 Grok Bot 的定制控制面板 UI（支持 Tailscale 暴露）。' },
@@ -151,7 +152,7 @@ export const PLAYBOOKS_CATALOG = [
   { name: 'refactoring', group: '日常构建', chapterId: 'ch07-build-anti-slop', path: 'skills/poteto-mode/playbooks/refactoring.md', summary: '结构重构：先锁死现有行为基线，再先减后加动结构，证明行为零漂移。' },
   { name: 'perf-issue', group: '日常构建', chapterId: 'ch07-build-anti-slop', path: 'skills/poteto-mode/playbooks/perf-issue.md', summary: '性能问题定点优化：先采集 Profile 基线，对症修复并过 /benchmark-checklist。' },
   { name: 'hillclimb', group: '寻优与评测', chapterId: 'ch07-build-anti-slop', path: 'skills/poteto-mode/playbooks/hillclimb.md', summary: '持续爬山优化：单变量改动、单次测量、赢留输滚，挂决策日志持续逼近目标。' },
-  { name: 'eval', group: '寻优与评测', chapterId: 'ch12-make-it-yours', path: 'skills/poteto-mode/playbooks/eval.md', summary: '盲测评测剧本：设计对照组实验，客观验证 Skill 改动是否真的更有效。' },
+  { name: 'eval', group: '寻优与评测', chapterId: 'ch12-make-it-yours', path: 'skills/poteto-mode/playbooks/eval.md', summary: '科研级盲测评测剧本：预注册门槛、配对控制组与负对照、留一消融、A/B 互换顺序防偏见与转录本防污染审计。' },
   { name: 'opening-a-pr', group: '交付与合入', chapterId: 'ch10-overnight-loops', path: 'skills/poteto-mode/playbooks/opening-a-pr.md', summary: '规范开 PR：直接 Ready for Review、遵守 40 行正文结构，长证据外链。' },
   { name: 'babysit', group: '交付与合入', chapterId: 'ch10-overnight-loops', path: 'skills/poteto-mode/playbooks/babysit.md', summary: 'PR 看护：声明 drive/threads-only/check 模式，盯 CI 与 Review 到可合并边界。' },
   { name: 'shipping', group: '交付与合入', chapterId: 'ch10-overnight-loops', path: 'skills/poteto-mode/playbooks/shipping.md', summary: '独立验收与栈合入：非作者云端 Agent 逐个验 PR，只从栈底连续合入绿栈。' },
@@ -170,13 +171,14 @@ export const SCENARIO_FINDER = [
   { id: 'sc-design', label: '重要架构方案拿不准，不想接受 AI 的第一个想法', route: '/architect + /arena + /interrogate', chapterId: 'ch06-code-as-design', prompt: '/poteto-mode we need an offline sync queue. /architect two shapes first, or run /arena if tradeoffs are contested. let me review before coding.' },
   { id: 'sc-verify', label: 'AI 总说“编译通过”但一跑就挂，想搭验证闭环', route: '/create-verification-skill + Feature Map', chapterId: 'ch08-verification-infra', prompt: '/create-verification-skill for this repo so agents can launch the real app, drive user flows, and capture proof.' },
   { id: 'sc-concurrency', label: '并发/重试状态机有玄学 Bug，单元测试抓不到', route: '/create-formal-verification-skill + /statechart', chapterId: 'ch09-formal-statechart', prompt: 'use /create-formal-verification-skill to model this state machine in TLA+, and use /statechart to visualize the shortest failure path.' },
-  { id: 'sc-repeat-err', label: '团队里 AI 反复犯同一类低级错误，写 AGENTS.md 没用', route: '/correct + Poteto Pyramid', chapterId: 'ch02-gardener-pyramid', prompt: '/correct scan our recent reverts and review threads, group repeated agent mistakes, and fix them at the highest structural level.' },
+  { id: 'sc-repeat-err', label: '团队里 AI 反复犯错，或 AGENTS.md/规则越写越肥', route: '/correct + /no-prose + Poteto Pyramid', chapterId: 'ch02-gardener-pyramid', prompt: '/correct scan our recent reverts and review threads, group repeated agent mistakes, and fix them at the highest structural level.' },
+  { id: 'sc-no-prose', label: '仓库里塞满了几十 KB 的 AGENTS.md 和旧规则，想砍掉无效散文', route: '/no-prose + 3-arm blinded ablation', chapterId: 'ch12-make-it-yours', prompt: '/no-prose audit AGENTS.md, CLAUDE.md, and .cursor/rules; turn enforceable rules into lints or tests, then ablate any surviving prose.' },
   { id: 'sc-overnight', label: '准备睡觉，想把一大波清晰迁移交给 Agent 通宵跑', route: 'autonomous-run + /figure-it-out + /show-me-your-work', chapterId: 'ch10-overnight-loops', prompt: '/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree. done means zero old callers and all fixtures pass. keep a decision log. if stuck, stop and explain why.' },
   { id: 'sc-setup', label: '刚装好 pstack，不知道怎么配模型或如何在 Claude Code 用', route: '/setup-pstack + /poteto-help + claude-code.md', chapterId: 'ch03-setup-harness', prompt: '/setup-pstack' },
 ];
 
 export const GLOSSARY = [
-  { term: 'pstack', zh: '土豆工程栈', category: '核心概念', chapterId: 'prologue', def: 'Lauren Tan (@poteto) 开源在 cursor/plugins 中的 Agent 工程插件（命名双关 Garry Tan 的 gstack 与 potato sack），包含 1 个主路由、59 个 Skill、22 个 Playbook 与验证工具链。' },
+  { term: 'pstack', zh: '土豆工程栈', category: '核心概念', chapterId: 'prologue', def: 'Lauren Tan (@poteto) 开源在 cursor/plugins 中的 Agent 工程插件（命名双关 Garry Tan 的 gstack 与 potato sack），包含 1 个主路由、60 个 Skill、22 个 Playbook 与验证工具链。' },
   { term: 'poteto-mode', zh: '土豆总控模式', category: '核心概念', chapterId: 'ch04-poteto-mode', def: 'pstack 的唯一日常入口指令（/poteto-mode）。接收目标与验收标准，自动匹配 22 个 Playbook，调度子 Agent、原则与验证步骤。' },
   { term: 'Meat Proxy', zh: '肉身代理', category: '心智模型', chapterId: 'ch01-kitchen-ladder', def: 'Lauren 对低信任阶段工程师的自嘲：人夹在浏览器/DevTools 和 AI 之间，手工复制火焰图、截图和报错信息，成为整个系统的最慢瓶颈。' },
   { term: 'Trust Ladder', zh: '信任阶梯', category: '心智模型', chapterId: 'ch01-kitchen-ladder', def: '随着验证工具和代码库约束逐步完善，人类对 Agent 的信任从逐行微操、肉身代理、自证闭环、准备环境一路攀升至独立验真并自动合入的 5 级演进模型。' },
@@ -210,7 +212,11 @@ export const GLOSSARY = [
   { term: 'Ceiling', zh: 'PR 栈合入天花板', category: '交付机制', chapterId: 'ch10-overnight-loops', def: 'shipping 剧本的栈底连续合入规则：从栈底向上数，遇到第一个未拿到独立 PASS 的 PR 就停下，即使它上面的 PR 已绿也不能越级合入。' },
   { term: 'First Mile & Last Mile', zh: '第一英里与最后一英里', category: '外环架构', chapterId: 'ch10-overnight-loops', def: '外环自动化分工：第一英里由 Grok Bot 连接 Slack/Linear/邮件捕捉需求与上下文；最后一英里交由 Cursor Cloud Agent 在独立机器上执行 pstack 闭环交付。' },
   { term: 'Benny', zh: 'Benny 自动化包', category: '外环架构', chapterId: 'ch10-overnight-loops', def: 'pstack/automations/benny/ 随库附带的休眠 Cursor Automation 套件，包含 Slack Issue 自动分诊与基于验证技能的自动复现/草案修复。' },
-  { term: 'Dune', zh: 'SpaceXSI 内部桌面框架', category: '案例背景', chapterId: 'ch05-understand-first', def: 'Lauren 在 Grok Bot 中构建的内部 Electron 客户端框架，用严格的架构和 CI Lint 约束（例如禁用易出错的 useEffect 与跨线程导入）守住高并发下的代码质量。' },
+  { term: 'Dune', zh: 'SpaceXSI 内部桌面框架', category: '案例背景', chapterId: 'ch05-understand-first', def: 'Lauren 在 Grok Bot 中构建的内部桌面客户端框架，用严格的架构和 CI Lint 约束守住高并发下的代码质量；2026 年 12 月团队正是在 dune 底座上用 Agent 群约 6 周从零重写了 Grok Build（原 Cursor）。' },
+  { term: 'Delusional Prompts', zh: '妄想级提示词 / 许愿式编程', category: '提示词心法', chapterId: 'ch04-poteto-mode', def: 'Lauren 在 2026-11-29 X 爆款帖提出的高上限目标写法（如“提速 100 倍”“无损删掉一半代码”“找出所有隐式不变量并形式化证明”），用夸张目标逼模型跳出局部补丁；前提是配备不可作弊的独立验证护栏。' },
+  { term: '/no-prose', zh: '去散文消融审计技能', category: '进化与减法', chapterId: 'ch12-make-it-yours', def: 'pstack v0.15.51 新增技能：自顶向下审计 AGENTS.md、规则和 Skill，能硬编码的规则下沉为类型/Lint/测试后删文，剩余散文跑 3 组盲测消融，未达预注册门槛一律删除。' },
+  { term: 'samwise', zh: '代码库园丁 Bot', category: '外环架构', chapterId: 'ch10-overnight-loops', def: 'Lauren 于 2026-12-06 发布的 Grok Bot 插件（双关《指环王》园丁山姆与土豆梗），底层调用 pstack 定期巡检 PR 与仓库杂草，并把每次清理固化为规则。' },
+  { term: 'Grok Build', zh: '原 Cursor 更名后的客户端', category: '工具背景', chapterId: 'ch03-setup-harness', def: '2026 年 12 月 1 日 Cursor 更名为 Grok Build 并基于 dune 架构完成从零重写（提速 3–10 倍）。书内历史引用与源码路径保留原名 Cursor。' },
   { term: 'Decision Log (TSV)', zh: '单行 TSV 决策日志', category: '长程审计', chapterId: 'ch10-overnight-loops', def: '/show-me-your-work 维护的 6 列制表符日志（ts/phase/decision/why/evidence/result），证据只写提交号或路径指针，让人类早晨 2 分钟审完通宵任务。' },
 ];
 
@@ -278,6 +284,22 @@ export const PROMPT_RECIPES = [
     title: '标准四要素过夜契约',
     prompt: '/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off main. done means zero old callers, all parser fixtures pass, old api deleted. keep a decision log. don\'t ask me before committing. /loop until done. if truly stuck after 2 hours, stop and write up why.',
     note: '含：目标 + 明确的结束条件 + Worktree 隔离 + 预授权与逃生口。',
+  },
+  {
+    id: 'pr-no-prose',
+    tag: '砍冗余文档',
+    chapterId: 'ch12-make-it-yours',
+    title: '用 /no-prose 审计 AGENTS.md 与规则并跑盲测消融',
+    prompt: '/no-prose audit AGENTS.md, CLAUDE.md, and .cursor/rules. encode enforceable rules as lints or tests, delete restated prose, and run a 3-arm blinded ablation on anything that survives.',
+    note: 'v0.15.51 新增：和 /correct 互补，自顶向下给 Agent 面向文档瘦身，不达标直接删除。',
+  },
+  {
+    id: 'pr-delusional',
+    tag: '高上限目标',
+    chapterId: 'ch04-poteto-mode',
+    title: '配好验证护栏后的“许愿式”高目标指令',
+    prompt: '/poteto-mode make this pipeline 10x faster and delete half the dead abstraction without breaking any existing contract. repro baseline first, run /benchmark-checklist on every claim, and keep a decision log.',
+    note: '许愿可以异想天开，但验收必须绑定真实基线和不可作弊的检查。',
   },
   {
     id: 'pr-steer',

@@ -13,7 +13,7 @@ const LAYERS = [
     icon: 'terminal',
     tag: 'Layer 1 · 入口与适配层',
     title: '一个前门管全部：/poteto-mode',
-    desc: '你不需要背 59 个技能名。配好 /setup-pstack 预算后，日常只需 /poteto-mode 写明目标和验收条件，支持 Cursor 与 Claude Code。',
+    desc: '你不需要背 60 个技能名。配好 /setup-pstack 预算后，日常只需 /poteto-mode 写明目标和验收条件，支持 Cursor（现已更名为 Grok Build）与 Claude Code。',
     chips: ['/poteto-mode', '/setup-pstack', '/poteto-help', 'claude-code.md'],
     target: 'ch04-poteto-mode',
   },
@@ -21,9 +21,9 @@ const LAYERS = [
     id: 'l2',
     icon: 'book-open-text',
     tag: 'Layer 2 · 知识与编排库',
-    title: '22 套剧本 × 35 个技能 × 24 条原则',
+    title: '22 套剧本 × 36 个技能 × 24 条原则',
     desc: '按任务类型匹配 Playbook，把步骤抄进 Todo；24 条原则平时按兵不动，命中条件才按需整篇加载，绝不污染上下文。',
-    chips: ['22 Playbooks', '35 Skills', '24 Principles'],
+    chips: ['22 Playbooks', '36 Skills', '24 Principles'],
     target: 'ch11-principles',
   },
   {
@@ -39,9 +39,9 @@ const LAYERS = [
     id: 'l4',
     icon: 'coffee',
     tag: 'Layer 4 · 外环自动化（First/Last Mile）',
-    title: '走出编辑器：Grok Bot 与 Benny',
-    desc: '外环监听 Slack/Linear 收集实时上下文，自动派发内环云端 Agent 复现、修复、做模糊测试并准备合并，让人不用再当肉身代理。',
-    chips: ['automations/benny', '/make-bot-ui', 'Sandcastle', 'Routines'],
+    title: '走出编辑器：Grok Bot、samwise 与 Benny',
+    desc: '外环监听 Slack/Linear 与 PR 流收集实时上下文，自动派发内环云端 Agent 复现、修复、清杂草并准备合并，让人不用再当肉身代理。',
+    chips: ['samwise', 'automations/benny', '/make-bot-ui', 'Sandcastle', 'Routines'],
     target: 'ch10-overnight-loops',
   },
 ];
@@ -92,7 +92,7 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
 
           <p className="hero-lead">
             pstack 是 Lauren Tan（@poteto）整理的一套 Agent 工程工作流。它的核心想法很直接：先把单个 Agent 练扎实，像经营米其林后厨一样管住出品质量，再谈多路并行。
-            先看懂信任阶梯与验证闭环，再让 59 个 Skill 和 22 套剧本替你守纪律。
+            先看懂信任阶梯与验证闭环，再让 60 个 Skill 和 22 套剧本替你守纪律。
           </p>
 
           <div className="hero-actions">
@@ -114,13 +114,13 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
               onClick={onOpenAtlas}
             >
               <KubaiIcon name="compass" size={15} />
-              <span>速查 59 个 Skill</span>
+              <span>速查 60 个 Skill</span>
             </button>
           </div>
 
           <div className="hero-stats">
             <span>4 篇 · 12 章</span>
-            <span>附 59 个 Skill、22 套 Playbook 原文</span>
+            <span>附 60 个 Skill、22 套 Playbook 原文</span>
             <span>整理自 X 长文、访谈与仓库源码</span>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
           <span className="kicker-pill"><KubaiIcon name="cooking-pot" size={14} /> 序章 · 5 分钟看懂 pstack 全景</span>
           <h2>为什么单看仓库读不懂 pstack？</h2>
           <p>
-            仓库里的 59 个 <code>SKILL.md</code> 写得都很短（超过一半不到 20 行），只留流程骨架和验收门槛。
+            仓库里的 60 个 <code>SKILL.md</code> 写得都很短（超过一半不到 20 行），只留流程骨架和验收门槛。
             至于“为什么要这样管 Agent”，背景和思路其实散落在作者 Lauren Tan（@poteto，曾参与 Meta React Compiler、就职过 Netflix 和 Cursor，现负责 SpaceX AI 的 Grok Bot 工程团队）的 X 长文和访谈里。
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
           src="./illustrations/04-four-layers-map.jpg"
           alt="pstack 四层工程后厨全景信息图"
           kicker="序章导览图 · pstack 四层工程后厨全景"
-          caption="顶楼外环自动化（Benny / Grok Bot）收单，三楼 /poteto-mode 统一接待，二楼 22 套剧本 × 59 技能按需编排，一楼用验证 CLI 和 /statechart 把关验收。"
+          caption="顶楼外环自动化（samwise / Benny / Grok Bot）收单，三楼 /poteto-mode 统一接待，二楼 22 套剧本 × 60 技能按需编排，一楼用验证 CLI 和 /statechart 把关验收。"
         />
 
         {/* Author + Context Strip */}
@@ -160,10 +160,11 @@ export default function Prologue({ onSelectChapter, onOpenAtlas, onNavigate, com
             height="76"
           />
           <div className="author-copy">
-            <h3>从 4GB Electron 内存救火，到月合 2,462 个 PR</h3>
+            <h3>从 4GB Electron 内存救火，到月合上万个 PR</h3>
             <p>
               <code>pstack</code> 的名字既双关 Garry Tan 的 <code>gstack</code>，又自嘲是“土豆袋（potato sack）”。
               最早只是因为 Lauren 受够了在 Chrome DevTools 和 AI 之间反复搬运截图，干脆写出了第一个验证技能 <code>/control-glass</code>。
+              到 2026 年 10 月，她所在的 Grok Bot 团队单月已合入约 11,000 个 PR（8 月为 2,462 个），其中新功能不到 20%，约 80% 都在修 Bug、提速和打磨可靠性；同年底团队还依托同一套 <code>dune</code> 底座，用 Agent 群在约 6 周内从零重写了 Grok Build（原 Cursor）。
               在回复<a href="https://kiokku.github.io/ui-motion-book/" target="_blank" rel="noreferrer">《感知之书》</a>原技能作者 Emil Kowalski 的推文里，她写道：<strong>“我们的工作不只是写软件，更是造出能写软件的机器，但前提是审证据，而不是逐行审代码（Review Proof, Not Code）。”</strong>
             </p>
           </div>

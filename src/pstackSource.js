@@ -1,5 +1,5 @@
-export const REVISION = '4d5593ed7f5d978ab643800443aad3d8c131d289';
-export const VERSION = '0.15.49';
+export const REVISION = 'aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb';
+export const VERSION = '0.15.51';
 export const REPO_ROOT = `https://github.com/cursor/plugins/blob/${REVISION}/pstack`;
 
 const rawFiles = import.meta.glob('../sources/pstack/**/*.{md,tsv,sh,yaml}', {

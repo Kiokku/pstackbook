@@ -18,7 +18,7 @@ test.describe('后厨之艺 · pstack 交互式读本（全书 12 章）', () =>
     expect(axe.violations).toEqual([]);
   });
 
-  test('Cmd+K 5-dimension Atlas searches across 59 skills & jumps to chapter with forced source tab', async ({ page }) => {
+  test('Cmd+K 5-dimension Atlas searches across 60 skills & jumps to chapter with forced source tab', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: /速查图谱/ }).click();
@@ -28,6 +28,13 @@ test.describe('后厨之艺 · pstack 交互式读本（全书 12 章）', () =>
     await page.locator('dialog.atlas-dialog').getByRole('button', { name: /\/statechart/ }).first().click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('形式化验证');
     await expect(page.locator('.source-path-bar code')).toContainText('skills/statechart/SKILL.md');
+
+    // Also verify v0.15.51 /no-prose skill jump & source tab
+    await page.getByRole('button', { name: /速查图谱/ }).click();
+    await search.fill('no-prose');
+    await page.locator('dialog.atlas-dialog').getByRole('button', { name: /\/no-prose/ }).first().click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('把 pstack 变成你的');
+    await expect(page.locator('.source-path-bar code')).toContainText('skills/no-prose/SKILL.md');
   });
 
   test('Chapter 01 Trust Ladder Lab, Illustration Lightbox, Quick/Deep mode, Recall, and localStorage persistence', async ({ page }) => {

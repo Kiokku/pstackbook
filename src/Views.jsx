@@ -71,7 +71,7 @@ export function AtlasPanel({ onJumpChapter, onClose, initialQuery = '' }) {
       <div className="atlas-top">
         <div className="atlas-title-row">
           <KubaiIcon name="compass" size={19} />
-          <h1>速查图谱（59 个 Skill · 22 套 Playbook · 6 个核心思路）</h1>
+          <h1>速查图谱（60 个 Skill · 22 套 Playbook · 6 个核心思路）</h1>
         </div>
         {onClose && (
           <button type="button" className="icon-close-btn" onClick={onClose} aria-label="关闭速查图谱">
@@ -520,7 +520,7 @@ export function SourcesView() {
           <ul>
             <li>仓库地址：<a href={REPO_ROOT} target="_blank" rel="noreferrer">cursor/plugins/pstack <ExternalLink size={12} /></a></li>
             <li>锁定版本：<code>v{VERSION}</code> · commit <code>{REVISION}</code></li>
-            <li>收录文件：59 个 <code>SKILL.md</code>、22 个 Playbook、2 个专职 Agent、10 篇 Guide、Claude Code 适配表和 <code>automations/benny/</code>。</li>
+            <li>收录文件：60 个 <code>SKILL.md</code>（36 个操作技能 + 24 条原则）、22 个 Playbook、2 个专职 Agent、10 篇 Guide、Claude Code 适配表和 <code>automations/benny/</code>。</li>
           </ul>
         </div>
 
@@ -531,6 +531,8 @@ export function SourcesView() {
             <li><em>Loops You Can Trust</em>（2026-06-25）· <em>How I Use Cursor</em>（2026-05-26）· <em>All Code Is Slop (Except Mine)</em>（2026-11 AIE 演讲）</li>
             <li><em>Automate Anything with Grok Bot / 用 Grok Bot 自动化一切</em>（2026-11-19 · Cubby 译文归档）</li>
             <li><em>Matt Pocock × Lauren Tan</em> 直播访谈（2026-10-03）与 <em>How I shipped 2,500 PRs</em> 演讲</li>
+            <li><em>Latent Space: Deep Dive on Grok Bot 1.0</em>（2026-12-04 访谈 · 10 月 ~11,000 PR 构成与 Bot-to-Bot 外环）</li>
+            <li>2026 年 11 月底–12 月初 X 核心讨论：<em>Delusional Prompts</em>（11-29）、<em>Grok Build / dune 6 周重写</em>（12-01）、<em>samwise 园丁 Bot</em>（12-06）与<em>集中式软件工厂之争</em>（12-06）</li>
           </ul>
         </div>
 

@@ -53,14 +53,22 @@
 | 2026-10-15 | **10 秒快速上手** | `https://x.com/poteto/status/2110757066709356851` | 三步入门：`/setup-pstack` → `/poteto-mode` → `/poteto-help` |
 | 2026-10-19 | **形式化验证** | `https://x.com/poteto/status/2111926622278521253` | 发布 `/create-formal-verification-skill`（支持 TLA+、Rust Kani、Bend 等），已用 TLA+ 抓出真实线上 Bug |
 | 2026-10-30 & 11-09 | **`/statechart` 与隐式状态机** | `https://x.com/poteto/status/2115880102601101414` & `2119521036660314339` | TLC → IR → Mermaid 状态图编译器（配 `pele.run` 样式），开发自身时就抓出 2 个真 Bug；联用策略：先找代码里所有隐式状态机，按子系统生成形式化验证技能并出图 |
+| 2026-11-29/30 | **Delusional Prompts（许愿式编程）** | `https://x.com/poteto/status/2126754224843473374` | 479 万浏览爆款帖（获 `@elonmusk`、`@DanielMiessler` 转评）：提出 4 条高上限目标提示词（提速 100 倍 / 无损删掉一半代码 / 历史 Bug 全转属性测试 / 找出并形式化证明所有隐式不变量）；热评翻车案例印证“目标可以异想天开，验证绝不能糊弄” |
+| 2026-12-01 | **Cursor 更名 Grok Build 与 `dune` 6 周重写** | `https://x.com/poteto/status/2127474814063645003` | `@paulr_co` 先用 Agent Swarm 做出 PoC，复用 Grok Bot 同一套 `dune` 桌面框架，团队通过 multiplayer Projects 约 6 周从零重写到全功能对齐，速度提升 3–10 倍、内存更低 |
+| 2026-12-04 | **`pstack v0.15.51`：`/no-prose` 与 `eval.md` 升级** | `https://github.com/cursor/plugins/pull/1422` (`aa9d1dfe`) | 新增第 60 个技能 `/no-prose`（审计 `AGENTS.md`/规则/技能文本，能硬编码的先下沉，剩余散文跑 3 组盲测消融、不达标硬删）；`eval.md` 升级为预注册、负对照、留一消融、互换顺序防位置与长度偏见、`k >= 2` 重复实验与转录本防污染审计 |
+| 2026-12-06 | **发布园丁 Bot `samwise`（底层基于 `pstack`）** | `https://x.com/poteto/status/2129302748898484386` · `https://x.ai/bot/XVhPCRTLUKviN4Lr4-AlP` | 一键可装的“代码库园丁” Grok Bot Routine，巡检新进 PR 与仓库杂草并固化为规则，保持代码库确定、可验证且省 Token；评论区 `@MxSchleper` 晒 91% 周额度提醒落地须权衡 Token 预算 |
+| 2026-12-06 | **集中式软件工厂 = 计划经济（与 Zach Lloyd 交锋）** | `https://x.com/poteto/status/2129382835240710394` & `2129627282386071756` | 驳斥管理层自上而下管死工作流的“集中式软件工厂”；回应 Warp CEO `@zachlloydtweets` 时精准界定：核心基建应由一线工程师而非 CTO/VPE 定义；避免多 Bot 撞车靠沟通而非审批官僚；“未来的模型不需要集中式工厂” |
+| 2026-12-06 | **转赞 `@Ibelick` 的 `extract-taste` 技能** | `https://x.com/poteto/status/2129499522242146793` | 认可从视觉参考自动提取排版、组件、布局与动效设计语言的社区技能思路 |
 
 ---
 
 ## 三、深度访谈与第三方技术博主解读
 
-### 3.1 长访谈（YouTube）
+### 3.1 长访谈（YouTube / 播客）
 - **Matt Pocock × Lauren Tan (`@poteto`)** — *LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX*（2026-10-03）· `https://www.youtube.com/watch?v=MN9dGgmLyso`
   - 最系统的一次口述访谈：完整展开**信任阶梯（5 级）**、**米其林后厨（4 阶段）**、**内外双环（借用 Netflix“给上下文少微操”管理原则）**、**抽样审查替代全量 Review**，以及 **“模型越强，Skill 应该越写越短”**（把命令下沉进 CLI，Skill 只留步骤与判断点）。
+- **Latent Space × Lauren Tan (`@poteto`) & Matt Palmer (`@mattyp`)** — *Deep Dive on Grok Bot 1.0*（2026-12-04 · 63 分钟）· `https://x.com/poteto/status/2128726142148628828`
+  - 披露 10 月团队合入约 **11,000 个 PR**，且拆出真实构成：**新功能不到 20%，约 80% 是 Bug 修复、体验打磨、可靠性与性能提速**；展示 Bot-to-Bot 外环协作（`@poteto` 的 Bot 与同事的 Bot 在 Slack 中直接对话产出 PR、Bot 旁听会议主动提出性能优化建议、移交云端 Projects Agent）。
 
 ### 3.2 深度技术长文与 X 博主解读
 
@@ -80,12 +88,12 @@
 
 | 心智模型 / 主题 | 主要来源 | 重点落位章节 |
 |---|---|---|
-| **米其林后厨（4 阶段）& 信任阶梯（5 级）& 三分钟鸡蛋** | Matt Pocock 访谈 + *Loops You Can Trust* + *2,500 PRs* | 第 01 章 |
-| **园丁思维 & 有机架构 & 纠错五层金字塔 & Poteto Pyramid** | *Every team needs a gardener* + *Organic architecture* + *Correction hierarchy* + *All Code Is Slop* | 第 02 章 |
-| **单入口路由 & 跨宿主生态 & 多模型分工** | *How I Use Cursor* + *10-second tutorial* + `docs/harness/claude-code.md` | 第 03、04 章 |
+| **米其林后厨（4 阶段）& 信任阶梯（5 级）& 三分钟鸡蛋 & 软件工厂之争** | Matt Pocock 访谈 + *Loops You Can Trust* + *2,500 PRs* + *Planned Economies* 交锋 + Latent Space *11,000 PRs* | 第 01 章 |
+| **园丁思维 & `samwise` & 有机架构 & 纠错五层金字塔 & `/no-prose`** | *Every team needs a gardener* + `samwise` + *Organic architecture* + *Correction hierarchy* + *All Code Is Slop* + PR #1422 | 第 02 章 |
+| **单入口路由 & Delusional Prompts & 跨宿主生态（含 Grok Build 更名）** | *How I Use Cursor* + *10-second tutorial* + *Delusional Prompts* + *Grok Build `dune` 重写* + `docs/harness/claude-code.md` | 第 03、04 章 |
 | **监督比你更聪明的人（先理解、间接提示、README 驱动、代码即 Spec）** | *Complete Guide Pt. 2* + `@mvanhorn` 批判对照 + `@0xlangeai` 下篇 | 第 05、06 章 |
 | **反 Slop 洁癖 & 注释治理 & 工程底线** | `comment-sicko` + `/unslop` + `/blast-radius` + `/benchmark-checklist` (Brendan Gregg) | 第 07 章 |
 | **手、眼与物化记忆（Verification is all you need）** | *Complete Guide Pt. 1* (Cubby 全文) + *Loops You Can Trust* + *Review Proof, Not Code* | 第 08 章 |
 | **当测试够不到：形式化验证（TLA+/Lean 4）与状态图可视化** | `@poteto` 10-19 / 10-22 / 10-30 / 11-09 帖 + `statechart` 源码 | 第 09 章 |
-| **内外双环（First/Last Mile）& 自动化思维（目标 vs 流程）& Sandcastle/Benny** | *用 Grok Bot 自动化一切* (Cubby 全文) + *First/Last mile* + `automations/benny` | 第 10 章 |
-| **高压缩方向盘（24 原则）& 好 Skill 越改越短 & 盲测 Eval** | Matt Pocock 访谈 (`1:03:47`) + *Evals* 帖 + `docs/guide/08-09` | 第 11、12 章 |
+| **内外双环（First/Last Mile）& Bot-to-Bot & `samwise` / `benny`** | *用 Grok Bot 自动化一切* (Cubby 全文) + *First/Last mile* + Latent Space + `samwise` + `automations/benny` | 第 10 章 |
+| **高压缩方向盘（24 原则）& `/no-prose` 消融减法 & 科研级盲测 Eval** | Matt Pocock 访谈 (`1:03:47`) + PR #1422 (`/no-prose` & `eval.md`) + `docs/guide/08-09` | 第 11、12 章 |
