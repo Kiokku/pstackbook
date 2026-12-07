@@ -24,6 +24,7 @@ export default function ChapterView({
   onMarkPracticed,
 }) {
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedEx, setCopiedEx] = useState('');
   const [revealedRecalls, setRevealedRecalls] = useState({});
 
   const idx = CHAPTERS.findIndex((c) => c.id === chapter.id);
@@ -57,6 +58,72 @@ export default function ChapterView({
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 1500);
   };
+
+  const copyExample = (key, text) => {
+    navigator.clipboard?.writeText(text);
+    setCopiedEx(key);
+    setTimeout(() => setCopiedEx(''), 1500);
+  };
+
+  const renderSection = (sec) => (
+    <section key={sec.id} id={sec.id} className="prose-sec">
+      <div className="prose-sec-head">
+        <h2>{sec.title}</h2>
+        <span className="source-pill-mini">{sec.badge}</span>
+      </div>
+      {sec.paragraphs.map((p, pi) => (
+        <p key={pi}>
+          <GlossaryText text={p} onNavigate={onNavigate} seenSet={seenTerms} />
+        </p>
+      ))}
+      {sec.callout && (
+        <aside className="prose-callout" aria-label={sec.callout.title}>
+          <div className="prose-callout-head">{sec.callout.title}</div>
+          {sec.callout.formula && <div className="prose-callout-formula">{sec.callout.formula}</div>}
+          <p className="prose-callout-note">{sec.callout.note}</p>
+        </aside>
+      )}
+      {sec.examples && sec.examples.length > 0 && (
+        <div className="example-cards">
+          {sec.examples.map((ex, ei) => {
+            const key = `${sec.id}-ex-${ei}`;
+            return (
+              <article key={key} className="example-card">
+                <div className="example-card-head">
+                  <span className="example-tag">{ex.tag}</span>
+                  <h3>{ex.title}</h3>
+                </div>
+                <div className="example-timid">
+                  <span className="example-label is-muted">保守小修写法</span>
+                  <p>{ex.timid}</p>
+                </div>
+                <div className="prompt-preview-box">
+                  <div className="prompt-preview-head">
+                    <span className="mini-label">妄想级目标 + 验证护栏（可复用）</span>
+                    <button type="button" className="copy-mini-btn" onClick={() => copyExample(key, ex.prompt)}>
+                      {copiedEx === key ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedEx === key ? '已复制' : '复制'}</span>
+                    </button>
+                  </div>
+                  <pre className="prompt-code compact">{ex.prompt}</pre>
+                </div>
+                <div className="example-meta-grid">
+                  <div className="example-meta-item is-good">
+                    <strong>为什么有效</strong>
+                    <p>{ex.why}</p>
+                  </div>
+                  <div className="example-meta-item is-risk">
+                    <strong>没有护栏会怎么翻车</strong>
+                    <p>{ex.trap}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
 
   const nextReviewLabel = useMemo(() => {
     if (!progress?.nextReviewAt) return null;
@@ -204,19 +271,7 @@ export default function ChapterView({
               </nav>
 
               {/* First 2 sections -> Interactive Lab -> Remaining sections */}
-              {chapter.sections.slice(0, 2).map((sec) => (
-                <section key={sec.id} id={sec.id} className="prose-sec">
-                  <div className="prose-sec-head">
-                    <h2>{sec.title}</h2>
-                    <span className="source-pill-mini">{sec.badge}</span>
-                  </div>
-                  {sec.paragraphs.map((p, pi) => (
-                    <p key={pi}>
-                      <GlossaryText text={p} onNavigate={onNavigate} seenSet={seenTerms} />
-                    </p>
-                  ))}
-                </section>
-              ))}
+              {chapter.sections.slice(0, 2).map(renderSection)}
 
               {/* Embedded Interactive Lab */}
               {chapter.labId && (
@@ -225,19 +280,7 @@ export default function ChapterView({
                 </div>
               )}
 
-              {chapter.sections.slice(2).map((sec) => (
-                <section key={sec.id} id={sec.id} className="prose-sec">
-                  <div className="prose-sec-head">
-                    <h2>{sec.title}</h2>
-                    <span className="source-pill-mini">{sec.badge}</span>
-                  </div>
-                  {sec.paragraphs.map((p, pi) => (
-                    <p key={pi}>
-                      <GlossaryText text={p} onNavigate={onNavigate} seenSet={seenTerms} />
-                    </p>
-                  ))}
-                </section>
-              ))}
+              {chapter.sections.slice(2).map(renderSection)}
 
               {/* Structured Comparison Table */}
               {chapter.table && (

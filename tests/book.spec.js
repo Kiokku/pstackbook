@@ -83,6 +83,13 @@ test.describe('后厨之艺 · pstack 交互式读本（全书 12 章）', () =>
     await page.getByRole('button', { name: /只读不改/ }).click();
     await expect(page.locator('.clinic-result code')).toContainText('investigation.md');
 
+    // Toggle Delusional Prompts sandbox tab + guardrail switch + deep-dive example cards
+    await page.getByRole('tab', { name: /妄想级 Prompt/ }).click();
+    await expect(page.locator('.clinic-result code')).toContainText('benchmark-checklist');
+    await page.locator('.guardrail-toggle-btn').click();
+    await expect(page.locator('.clinic-warn-list')).toContainText('假加速');
+    await expect(page.locator('.example-card')).toHaveCount(5);
+
     // Multi-file source drawer switches to worker.md
     await page.getByRole('tab', { name: 'worker.md' }).click();
     await expect(page.locator('.source-path-bar code')).toContainText('skills/poteto-mode/worker.md');

@@ -336,9 +336,70 @@ const SIGNAL_FLAGS = [
   { id: 'overnight', phrase: 'im going to bed. use a fresh worktree. if stuck after 2h, stop and write up why.', label: '过夜免确认', effect: '激活 session override + autonomous-run + /show-me-your-work 决策日志' },
 ];
 
+const DELUSIONAL_CASES = [
+  {
+    id: 'perf',
+    label: '100× 性能突破',
+    rawPrompt: 'make this parser 100x faster.',
+    guardedPrompt: '/poteto-mode make this parser 100x faster on the 50MB fixture with zero byte-level output drift. capture a baseline profile first, run hillclimb in a fresh worktree, verify every speed claim with /benchmark-checklist, and keep a decision log.',
+    rawPlaybook: '⚠️ 裸许愿（无基线、无输出一致性校验、无基准盘问）',
+    guardedPlaybook: 'perf-issue.md + hillclimb.md + /benchmark-checklist（单变量爬山 + 防假提速）',
+    rawWarnings: [
+      '模型为追 100× 数字可能悄悄跳过部分数据行或提前 return，产出假加速',
+      '在暖缓存、极小样本上跑分，真实 50MB 场景并无改善',
+      '缺乏回滚纪律，多次激进改写直接弄脏当前主工作区',
+    ],
+    guardedCheck: '100× 目标逼模型跳出微调、重写内存布局与热路径；字节级输出校验 + /benchmark-checklist 封死一切作弊捷径，每步失败自动回滚。',
+  },
+  {
+    id: 'half',
+    label: '无损删掉一半代码',
+    rawPrompt: 'delete half the codebase without breaking anything.',
+    guardedPrompt: '/poteto-mode delete half the code in src/sync/ without breaking any external behavior. lock an end-to-end behavior baseline first, apply subtract before you add, run /blast-radius on every deleted export, and prove all integration tests pass.',
+    rawPlaybook: '⚠️ 裸许愿（无行为基线、无远端调用面证明）',
+    guardedPlaybook: 'refactoring.md + /blast-radius + Subtract Before You Add',
+    rawWarnings: [
+      '模型顺手删掉关键边界校验、错误重试和冷门兼容逻辑来凑删减比例',
+      '删除了被远端模块隐式依赖的导出符号，局部单测绿但主干集成崩溃',
+      '未先录行为基线，删完后无法证明外部契约是否漂移',
+    ],
+    guardedCheck: '先锁端到端行为基线，再用 /blast-radius 查清远端调用方，逼模型砍掉真正多余的抽象层与死兼容路径，而不伤业务边界。',
+  },
+  {
+    id: 'prop',
+    label: '历史 Bug 全转属性测试',
+    rawPrompt: 'turn every bug we have ever fixed into a property test.',
+    guardedPrompt: '/poteto-mode scan the last 6 months of bug-fix commits and reverts in git history. group recurring failure invariants into property-based tests on external behavior, and prove each new test fails on the pre-fix commit and passes on HEAD.',
+    rawPlaybook: '⚠️ 裸许愿（未验证测试能抓旧 Bug、容易写空壳属性）',
+    guardedPlaybook: 'investigation.md + /tdd + Test Behavior, Not Implementation',
+    rawWarnings: [
+      '模型写出一批断言 mock 调用或过宽条件的“永绿”属性测试，抓不住真实回归',
+      '试图一次性扫描全部历史提交，上下文溢出后开始敷衍编造用例',
+      '没有在修前 commit 上做失败回放，测试本身可能从未真正触发过缺陷',
+    ],
+    guardedCheck: '限定 6 个月窗口按不变量归类，并强制在 pre-fix 提交上亲眼看到测试挂掉、在 HEAD 上通过，把历史事故变成长期防线。',
+  },
+  {
+    id: 'inv',
+    label: '挖掘并证明隐式不变量',
+    rawPrompt: 'find all implicit invariants, formally prove them or find counterexamples.',
+    guardedPrompt: '/poteto-mode inspect our job queue and billing callbacks. list implicit invariants the code assumes, use /create-formal-verification-skill to model the riskiest state machine in TLA+, render the shortest counterexample with /statechart, and replay it against real code.',
+    rawPlaybook: '⚠️ 裸许愿（无范围收敛、无真实代码回放校验）',
+    guardedPlaybook: '/create-formal-verification-skill + /statechart（TLA+ 穷举 + 实码回放）',
+    rawWarnings: [
+      '模型把整个业务仓塞进状态机，状态空间爆炸超时或被迫过度简化',
+      '建出的 TLA+ 模型本身写歪了，产生现实中根本不会发生的“假反例”',
+      '不验证模型能否抓出故意破坏的源码，绿灯变成毫无价值的假证明',
+    ],
+    guardedCheck: '精准瞄准最高危并发子系统，用 /statechart 把最短反例画成人能看懂的业务状态图，并强制在真实代码里复现确认后再动手修。',
+  },
+];
+
 export function PromptClinicLab() {
-  const [mode, setMode] = useState('good'); // 'bad' | 'good'
+  const [mode, setMode] = useState('good'); // 'bad' | 'good' | 'delusional'
   const [flags, setFlags] = useState(['repro', 'evidence']);
+  const [delusionalId, setDelusionalId] = useState('perf');
+  const [guarded, setGuarded] = useState(true);
   const [copied, setCopied] = useState(false);
 
   const toggleFlag = (id) => {
@@ -367,6 +428,15 @@ export function PromptClinicLab() {
         workerCheck: '未隔离意图，子 Agent 容易顺着你的猜测加一把脆弱的进程内锁，掩盖真正的数据幂等根因。',
       };
     }
+    if (mode === 'delusional') {
+      const c = DELUSIONAL_CASES.find((x) => x.id === delusionalId) || DELUSIONAL_CASES[0];
+      return {
+        prompt: guarded ? c.guardedPrompt : c.rawPrompt,
+        playbook: guarded ? c.guardedPlaybook : c.rawPlaybook,
+        warnings: guarded ? [] : c.rawWarnings,
+        workerCheck: c.guardedCheck,
+      };
+    }
     const base = '/poteto-mode the csv export writes duplicate rows when a retry lands mid-run.';
     const extra = SIGNAL_FLAGS.filter((f) => flags.includes(f.id)).map((f) => f.phrase).join(' ');
     const prompt = `${base}${extra ? ' ' + extra : ''}`;
@@ -383,7 +453,7 @@ export function PromptClinicLab() {
       warnings: [],
       workerCheck: '派发 poteto-agent 首行自动注入：Read <pstack>/skills/poteto-mode/worker.md before anything else.；可逆决策不弹窗卡人，返工默认新开干净子 Agent。',
     };
-  }, [mode, flags]);
+  }, [mode, flags, delusionalId, guarded]);
 
   const copyPrompt = () => {
     navigator.clipboard?.writeText(assembled.prompt);
@@ -400,7 +470,7 @@ export function PromptClinicLab() {
       </div>
       <h3 className="lab-title">删掉步骤和猜测，只留目标与信号词</h3>
       <p className="lab-desc">
-        先看看“保姆微操 Prompt”的 3 个坑，再切回“目标 + 约束信号”勾选不同条件，实时看路由会匹配哪套剧本、怎么约束子 Agent。
+        先看看“保姆微操 Prompt”的 3 个坑，再切到“目标 + 约束信号”组合条件，或进入“妄想级 Prompt 沙盒”亲手开关验证护栏，感受裸许愿与工程级高目标的差别。
       </p>
 
       <div className="seg-row" role="tablist" aria-label="对比 Prompt 风格">
@@ -409,6 +479,9 @@ export function PromptClinicLab() {
         </button>
         <button type="button" role="tab" aria-selected={mode === 'good'} className={`seg-btn${mode === 'good' ? ' is-active' : ''}`} onClick={() => setMode('good')}>
           正例 · 目标 + 约束信号
+        </button>
+        <button type="button" role="tab" aria-selected={mode === 'delusional'} className={`seg-btn${mode === 'delusional' ? ' is-active' : ''}`} onClick={() => setMode('delusional')}>
+          进阶 · 妄想级 Prompt 沙盒
         </button>
       </div>
 
@@ -430,6 +503,36 @@ export function PromptClinicLab() {
                 </button>
               );
             })}
+          </div>
+        )}
+
+        {mode === 'delusional' && (
+          <div className="delusional-controls">
+            <div className="seg-row" role="group" aria-label="选择妄想级目标场景">
+              {DELUSIONAL_CASES.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`seg-btn${delusionalId === c.id ? ' is-active' : ''}`}
+                  onClick={() => setDelusionalId(c.id)}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className={`guardrail-toggle-btn ${guarded ? 'is-guarded' : 'is-raw'}`}
+              aria-pressed={guarded}
+              onClick={() => setGuarded((v) => !v)}
+            >
+              <span>
+                {guarded
+                  ? '验证护栏已开启：越界目标 × 守恒律 × 独立外部裁判'
+                  : '验证护栏已关闭：当前为“裸许愿”，高目标会等比例放大作弊诱因'}
+              </span>
+              <span className="guardrail-pill">{guarded ? '点击切换为裸许愿' : '点击补齐验证护栏'}</span>
+            </button>
           </div>
         )}
 
