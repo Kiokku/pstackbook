@@ -187,7 +187,7 @@ export const GLOSSARY = [
   { term: 'Fearless Parallelism', zh: '无畏并行', category: '心智模型', chapterId: 'ch01-kitchen-ladder', def: '只有先让单个 Agent 足够深、足够可靠且能自证结果，才能放心地同时并发多个 Agent 与多个项目，而不必担心审查雪崩。' },
   { term: 'Slop', zh: 'AI 垃圾产出', category: '反模式', chapterId: 'ch02-gardener-pyramid', def: '表面能跑或文辞华丽、实则充满防御性补丁、重复套话、无意义注释和脆弱抽象的低质量 AI 代码或文本。' },
   { term: 'Gardener', zh: '代码库园丁', category: '心智模型', chapterId: 'ch02-gardener-pyramid', def: '高并发 AI 团队中的关键角色：持续巡检 PR 流、收集坏味道、归因抽样，并把拔掉的每一根杂草变成架构/Lint 规则，让它再也长不出来。' },
-  { term: 'Poteto Pyramid', zh: '土豆纠错金字塔', category: '心智模型', chapterId: 'ch02-gardener-pyramid', def: '纠错杠杆排序：架构与数据结构 > 类型与编译器 > Lint 与 CI 测试 > Skill/AGENTS.md 文本 > 人工 Review（ngmi）。越靠底层，约束越硬。' },
+  { term: 'Poteto Pyramid', zh: '土豆纠错金字塔', category: '心智模型', chapterId: 'ch02-gardener-pyramid', def: '把 Agent 判断逐层下沉为确定性机制的杠杆排序：从早期的五层纠错金字塔（架构 > 类型 > Lint/CI > 行为测试 > 文本/人工 Review），进一步扩展为 2026-12-08 的七层确定性全景清单（代码形状 → 静态分析 → 测试 → 形式化 → 运行时 → 反馈闭环 → 极小切片的 Agent 判断）。' },
   { term: 'Organic Architecture', zh: '有机架构', category: '心智模型', chapterId: 'ch02-gardener-pyramid', def: '在“无限只拿键盘的猴子”时代，靠代码库自身的结构、类型和编译器报错自动约束贡献者（哪怕是弱模型或新手），而不是靠口头规范。' },
   { term: 'Feature Map', zh: '功能地图（物化记忆）', category: '验证基建', chapterId: 'ch08-verification-infra', def: '验证技能里的结构化 Markdown 索引，记录每个用户功能怎么进、CLI 怎么驱动、有哪些坑。Lauren 称其为代码库的“物化记忆（Materialised Memory）”，必须每日维护防过时。' },
   { term: 'Materialised Memory', zh: '物化记忆', category: '验证基建', chapterId: 'ch08-verification-infra', def: '代码库本身才是唯一真相，Feature Map 只是为了节省 Agent 每次冷启动探索 Token 而物化出来的一份紧凑缓存视图。' },
@@ -217,6 +217,9 @@ export const GLOSSARY = [
   { term: '/no-prose', zh: '去散文消融审计技能', category: '进化与减法', chapterId: 'ch12-make-it-yours', def: 'pstack v0.15.51 新增技能：自顶向下审计 AGENTS.md、规则和 Skill，能硬编码的规则下沉为类型/Lint/测试后删文，剩余散文跑 3 组盲测消融，未达预注册门槛一律删除。' },
   { term: 'samwise', zh: '代码库园丁 Bot', category: '外环架构', chapterId: 'ch10-overnight-loops', def: 'Lauren 于 2026-12-06 发布的 Grok Bot 插件（双关《指环王》园丁山姆与土豆梗），底层调用 pstack 定期巡检 PR 与仓库杂草，并把每次清理固化为规则。' },
   { term: 'Grok Build', zh: '原 Cursor 更名后的客户端', category: '工具背景', chapterId: 'ch03-setup-harness', def: '2026 年 12 月 1 日 Cursor 更名为 Grok Build 并基于 dune 架构完成从零重写（提速 3–10 倍）。书内历史引用与源码路径保留原名 Cursor。' },
+  { term: 'Mutation Testing', zh: '变异测试', category: '验证基建', chapterId: 'ch02-gardener-pyramid', def: '往源码里自动注入微小缺陷（如反转条件或改运算符）再跑测试套件，专门检验“你的测试到底能不能真抓出 Bug”，防范表面全绿的空壳测试。' },
+  { term: 'Deterministic Simulation Testing', zh: '确定性仿真测试（DST）', category: '验证基建', chapterId: 'ch02-gardener-pyramid', def: 'FoundationDB 与 Antithesis 推崇的运行时验证技术：用可控随机种子把网络抖动、时钟、磁盘故障全部纳入单一确定性仿真器，一旦撞出极罕见并发故障就能 100% 精准复现。' },
+  { term: 'Hermetic Build', zh: '密封可复现构建', category: '验证基建', chapterId: 'ch02-gardener-pyramid', def: '构建过程完全隔离宿主机残留环境变量与隐式依赖，相同源码在任意机器和沙箱里产出完全一致的结果，是让 Agent 自主消费 CI 与测试反馈闭环的前提。' },
   { term: 'Decision Log (TSV)', zh: '单行 TSV 决策日志', category: '长程审计', chapterId: 'ch10-overnight-loops', def: '/show-me-your-work 维护的 6 列制表符日志（ts/phase/decision/why/evidence/result），证据只写提交号或路径指针，让人类早晨 2 分钟审完通宵任务。' },
 ];
 

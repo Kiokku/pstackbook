@@ -532,7 +532,7 @@ export function SourcesView() {
             <li><em>Automate Anything with Grok Bot / 用 Grok Bot 自动化一切</em>（2026-11-19 · Cubby 译文归档）</li>
             <li><em>Matt Pocock × Lauren Tan</em> 直播访谈（2026-10-03）与 <em>How I shipped 2,500 PRs</em> 演讲</li>
             <li><em>Latent Space: Deep Dive on Grok Bot 1.0</em>（2026-12-04 访谈 · 10 月 ~11,000 PR 构成与 Bot-to-Bot 外环）</li>
-            <li>2026 年 11 月底–12 月初 X 核心讨论：<em>Delusional Prompts</em>（11-29）、<em>Grok Build / dune 6 周重写</em>（12-01）、<em>samwise 园丁 Bot</em>（12-06）与<em>集中式软件工厂之争</em>（12-06）</li>
+            <li>2026 年 11 月底–12 月初 X 核心讨论：<em>Delusional Prompts</em>（11-29）、<em>Grok Build / dune 6 周重写</em>（12-01）、<em>samwise 园丁 Bot</em>（12-06）、<em>集中式软件工厂之争</em>（12-06）与<em>七层确定性工程全景清单</em>（12-08）</li>
           </ul>
         </div>
 
