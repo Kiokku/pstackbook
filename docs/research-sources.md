@@ -60,6 +60,7 @@
 | 2026-12-06 | **集中式软件工厂 = 计划经济（与 Zach Lloyd 交锋）** | `https://x.com/poteto/status/2129382835240710394` & `2129627282386071756` | 驳斥管理层自上而下管死工作流的“集中式软件工厂”；回应 Warp CEO `@zachlloydtweets` 时精准界定：核心基建应由一线工程师而非 CTO/VPE 定义；避免多 Bot 撞车靠沟通而非审批官僚；“未来的模型不需要集中式工厂” |
 | 2026-12-06 | **转赞 `@Ibelick` 的 `extract-taste` 技能** | `https://x.com/poteto/status/2129499522242146793` | 认可从视觉参考自动提取排版、组件、布局与动效设计语言的社区技能思路 |
 | 2026-12-08 | **“软件工厂”收官长帖：7 层确定性软件工程清单** | `https://x.com/poteto/status/2130046873268334977` & `2130048297712636033` | 34.9 万浏览、6,902 收藏：称“software factory”已被稀释成空话，从 AIE 演讲提炼 7 层确定性技术全景（代码库形状 / 静态分析 / 少单测多集成与变异差分测试 / 形式化方法 / 运行时与 DST / 密封构建反馈闭环 / 极小切片且必经 Eval 的 Agent 判断），强调不锁厂商、用自己的代码造工厂；自评“Always has been”宇航员梗图点破“软件工厂其实就是扎实的软件工程” |
+| 2026-12-09 ~ 12-11 | **五层工程师杠杆模型与“编程语言即 Agent Harness”** | `https://x.com/poteto/status/2130810986537885779` · `2130820658011517434` · `2131223616629191101` · `2130416612415328414` | 发布 5 层依赖图：下两层（`consumer with taste` / `product engineer`）因“人人都能造东西”正在融合，工程师须上移至上三层（`framework author` / `library maintainer` / `language designer`）获取更高杠杆；宣布自研新语言（4 万票投票中 `potetolang` 占 42%），点破“the language you choose is a form of agent harness”；自评“turns out computer science is not dead after all”，并以 Uber 内部 `Vibe` 平台（2.5 万用户造出 3 万+ AI 应用）作现实印证 |
 
 ---
 
@@ -89,8 +90,8 @@
 
 | 心智模型 / 主题 | 主要来源 | 重点落位章节 |
 |---|---|---|
-| **米其林后厨（4 阶段）& 信任阶梯（5 级）& 三分钟鸡蛋 & 软件工厂之争** | Matt Pocock 访谈 + *Loops You Can Trust* + *2,500 PRs* + *Planned Economies* 交锋 + Latent Space *11,000 PRs* | 第 01 章 |
-| **园丁思维 & `samwise` & 有机架构 & 纠错五层金字塔 & `/no-prose`** | *Every team needs a gardener* + `samwise` + *Organic architecture* + *Correction hierarchy* + *All Code Is Slop* + PR #1422 | 第 02 章 |
+| **米其林后厨（4 阶段）& 信任阶梯（5 级）& 三分钟鸡蛋 & 软件工厂之争 & 五层杠杆模型** | Matt Pocock 访谈 + *Loops You Can Trust* + *2,500 PRs* + *Planned Economies* 交锋 + Latent Space *11,000 PRs* + 五层工程师杠杆图与 Uber `Vibe` 案例 | 第 01 章 |
+| **园丁思维 & `samwise` & 有机架构 & 纠错金字塔 & 编程语言即 Harness & `/no-prose`** | *Every team needs a gardener* + `samwise` + *Organic architecture* + *Correction hierarchy* + *All Code Is Slop* + PR #1422 + *Language as Agent Harness* (`potetolang`) | 第 02 章 |
 | **单入口路由 & Delusional Prompts & 跨宿主生态（含 Grok Build 更名）** | *How I Use Cursor* + *10-second tutorial* + *Delusional Prompts* + *Grok Build `dune` 重写* + `docs/harness/claude-code.md` | 第 03、04 章 |
 | **监督比你更聪明的人（先理解、间接提示、README 驱动、代码即 Spec）** | *Complete Guide Pt. 2* + `@mvanhorn` 批判对照 + `@0xlangeai` 下篇 | 第 05、06 章 |
 | **反 Slop 洁癖 & 注释治理 & 工程底线** | `comment-sicko` + `/unslop` + `/blast-radius` + `/benchmark-checklist` (Brendan Gregg) | 第 07 章 |

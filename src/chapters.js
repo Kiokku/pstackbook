@@ -91,6 +91,22 @@ export const CHAPTERS = [
           '这套阶梯有两个实际边界。一是停在低级的人很容易卡进死循环：因为不放心所以事事盯着，因为事事盯着所以抽不出时间造工具。二是你能爬多高，取决于任务本身好不好验证。软件工程和部分数学问题容易自动验真，但后果不可逆或难以自动化验收的决策，人类必须留在门禁前。',
         ],
       },
+      {
+        id: 'sec-4',
+        title: '五层杠杆图：人人都能造应用后，软件工程师往哪走？',
+        badge: '作者短帖',
+        anchor: 'fearless parallelism',
+        paragraphs: [
+          '2026 年 12 月 10 日，Lauren 在 X 上发了一张 5 层纵向依赖图，直接回答了“既然普通人用 Agent 也能做出软件，软件工程师的职责会怎么变”。图里相邻两层由下向上以 uses stuff from 相连：最底下两层用虚线画着 consumer with taste（有品味的消费者）和 product engineer（产品工程师），旁边注明“anyone can build, so these are merging（人人都能造东西，这两层正在融合）”；上面三层用实线画着 framework author（框架作者）、library maintainer（底层库维护者）和 language designer（语言设计者），右侧标着“software engineers need to move up here to have more leverage/impact（软件工程师需要往这三层上移，才能获得更高的杠杆和影响力）”。',
+          '她随后在评论区补了一句：turns out computer science is not dead after all（事实证明计算机科学并没有死）。第二天（12 月 11 日），她又在这串帖子下贴出一个现实案例——Uber Engineering 公开的内部平台 Vibe。Uber 把企业级 AI 开发里最棘手的权限控制、数据接入、归属和验证做成统一平台后，2.5 万名员工已经用它造出了 3 万多个应用。应用层门槛被 Agent 摊平后，稀缺的工程杠杆反倒回到了支撑下层的平台、框架、底层库和语言本身。',
+          '这张图也解释了她前一天（12 月 9 日）为什么会发起一场 4 万人参与的新编程语言命名投票（potetolang 以 42% 领先）。她在主帖里明说了动因：the language you choose is a form of agent harness（你选择的编程语言，本身就是一种 Agent Harness）。沿着信任阶梯往上爬，高阶工程师的工作重心会继续上移：不只是用好几个 Agent，而是造出能约束并放大无数 Agent 的框架、库和语言底座。',
+        ],
+        callout: {
+          title: '五层依赖栈中的工程师杠杆迁移',
+          formula: 'language designer → library maintainer → framework author（工程师上移区） ◀── uses stuff from ── product engineer + consumer with taste（融合区）',
+          note: '当有品味的消费者用 Agent 就能直接做出可用软件时，工程师要拿到更高杠杆，就要往上做框架、底层库和编程语言，把护栏和能力沉淀成下层默认可用的基础设施。',
+        },
+      },
     ],
     table: {
       caption: '信任阶梯五级演进对照（整理自 Matt Pocock 访谈与 pstack 官方指南）',
@@ -212,6 +228,7 @@ export const CHAPTERS = [
           '前两层守住静态结构：第 1 层是代码库形状（Codebase shape，让正确写法变成最省事的做法），除了强类型、Refinement Types、深度模块和删旧 API，她特别强调全库批量改写要用改语法树的 AST Codemod，别靠脆弱的全局查找替换。第 2 层是静态分析（Static analysis），在代码还没跑起来之前就靠类型检查、自定义 Lint、import 边界依赖规则与死代码/未使用导出检测拦住违规。',
           '中间三层覆盖从样例到全输入空间再到生产运行时的多层验真：第 3 层测试（Testing）里她专门写了一句反直觉的提醒：多写集成与端到端测试、少写单元测试（less unit tests），再叠加 Golden/Snapshot 测试、属性测试与 Fuzzing、差分测试（对比两套实现输出）、契约测试，以及用来检验“你的测试到底抓不抓得住真 Bug”的变异测试（Mutation Testing）。第 4 层形式化方法（Formal methods）把防线从抽样推到全输入证明，涵盖 TLA+、Lean / Coq、Z3 等 SMT 求解器与契约式设计。第 5 层运行时（Runtime）盯住生产真实表现：运行时断言与不变量、FoundationDB 与 Antithesis 常用的确定性仿真测试（Deterministic Simulation Testing）与录制回放，以及可观测性 Tracing、Feature Flags 和灰度发布。',
           '最后两层决定 Agent 能不能真正用上前面的工程资产：第 6 层是反馈闭环（The feedback loop），包括 CI 门禁、密封可复现构建（Hermetic & Reproducible Builds）、沙箱环境、极速测试循环和 Evals。只有当前面六层工具都无法裁决时，才轮到第 7 层 Agent 判断（Agent judgment）出场：Rules、Skills、Prompts 与 Code Review 只应占整套体系里极小的一片，而且必须用 Eval 严格验证它们到底有没有改善结果。正如她在评论区贴出的那张宇航员梗图所说：“等等，软件工厂其实就是扎实的软件工程？”答案只有一个词：yep。',
+          '两天后（2026 年 12 月 10 日），Lauren 把这套“把约束推向确定性”的思路继续推到了最底层：宣布自己正着手设计一门新编程语言（社区 4 万人投票里呼声最高的是 potetolang），并写下了一句直接的判断——the language you choose is a form of agent harness（你选择的编程语言，本身就是一种 Agent Harness）。选语言不只是挑语法顺不顺手，更是在决定第 1 层“代码库形状”和第 2 层“静态分析”的天花板：一门在类型系统、边界约束和编译报错上设计得足够严密的语言，本身就在充当最硬的 Agent 护栏。',
         ],
         callout: {
           title: '确定性下沉的终极判断标准',
