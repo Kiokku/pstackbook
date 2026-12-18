@@ -3,9 +3,9 @@
   "profile_url": "https://x.com/poteto",
   "repo": "Kiokku/pstackbook",
   "issue_label": "content-update",
-  "last_checked_at": "2026-12-14T10:53:00+08:00",
-  "last_seen_id": "2132284698831507849",
-  "notes": "2026-12-14 已在已登录内置浏览器完成 2026-12-09 至 2026-12-14 全量时间线与 Articles 标签页巡检（无遗漏，已对齐至 12-08 边界帖 2130048297712636033）。",
+  "last_checked_at": "2026-12-15T12:07:00+08:00",
+  "last_seen_id": "2132685573051843012",
+  "notes": "2026-12-15 已在已登录内置浏览器完成增量巡检（Posts / Articles / Replies 标签页均无登录墙截断，覆盖 2132284698831507849 至 2132685573051843012，无新长文、无 P0/P1 提案）。",
   "items": [
     {
       "id": "2126754224843473374",
@@ -358,6 +358,116 @@
       "target_chapters": ["Ch04", "Ch11"],
       "proposal_path": "docs/tracker/proposals/2026-12-14-rageprompt-op-spells-skill-compression.md",
       "issue_url": "https://github.com/Kiokku/pstackbook/issues/1"
+    },
+    {
+      "id": "2132285317143208087",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132285317143208087",
+      "title": "回复 @JonathanThaDon：纯表情 💀",
+      "priority": "P3",
+      "status": "skipped",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132321158766989330",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132321158766989330",
+      "title": "回复 @djcows（xQc gets a dm from Tibo）：纯表情 💀",
+      "priority": "P3",
+      "status": "skipped",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132325221256532115",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132325221256532115",
+      "title": "直播预告：let's make a game from scratch（MAKING A GAME LIVE）",
+      "priority": "P2",
+      "status": "archived",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132325891678327175",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132325891678327175",
+      "title": "自回复：Twitch 直播间链接（twitch.tv/potetochipz）",
+      "priority": "P3",
+      "status": "skipped",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132325939120136346",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132325939120136346",
+      "title": "自回复：Kick 直播间链接（kick.com/potetochipz）",
+      "priority": "P3",
+      "status": "skipped",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132371862160347289",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132371862160347289",
+      "title": "回复 @yifever：澄清 learn more words（用 diegetic UI 替代模糊 UI 吐槽）",
+      "priority": "P2",
+      "status": "archived",
+      "target_chapters": ["Ch04", "Ch11"],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132372676937421277",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132372676937421277",
+      "title": "回复 @alexmichael（xQc 摄像头录翻滚动作给 Codex）：actually a 500iq move",
+      "priority": "P3",
+      "status": "skipped",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132373899623178489",
+      "date": "2026-12-14",
+      "url": "https://x.com/poteto/status/2132373899623178489",
+      "title": "回复 @dnapway：工程师的“知识诅咒”会导致 Prompt 写得过细反而限制模型发挥",
+      "priority": "P2",
+      "status": "archived",
+      "target_chapters": ["Ch04"],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132614003549778325",
+      "date": "2026-12-15",
+      "url": "https://x.com/poteto/status/2132614003549778325",
+      "title": "直播预告：let's make a real GOTY（X Broadcast / Twitch / Kick）",
+      "priority": "P2",
+      "status": "archived",
+      "target_chapters": [],
+      "proposal_path": null,
+      "issue_url": null
+    },
+    {
+      "id": "2132685573051843012",
+      "date": "2026-12-15",
+      "url": "https://x.com/poteto/status/2132685573051843012",
+      "title": "引用 @bot（Grok Bot 支持内置托管/数据库/登录构建并部署应用）：build apps with bot!",
+      "priority": "P2",
+      "status": "archived",
+      "target_chapters": ["Ch10"],
+      "proposal_path": null,
+      "issue_url": null
     }
   ]
 }
