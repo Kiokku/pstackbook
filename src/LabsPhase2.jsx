@@ -135,55 +135,118 @@ export function SetupSandboxLab() {
   const [copied, setCopied] = useState(false);
 
   const config = useMemo(() => {
-    const isCursor = host === 'cursor';
-    const filePath = isCursor ? '~/.cursor/rules/pstack-models.mdc' : '~/.claude/rules/pstack-models.md';
-    const cmdPrefix = isCursor ? '/' : '/pstack:';
-
     const effortMap = {
-      large: { main: 'xhigh', sub: 'high' },
-      medium: { main: 'high', sub: 'medium' },
-      small: { main: 'medium', sub: 'low' },
+      large: { main: 'xhigh', sub: 'high', agyMain: 'pro', agySub: 'pro' },
+      medium: { main: 'high', sub: 'medium', agyMain: 'pro', agySub: 'flash' },
+      small: { main: 'medium', sub: 'low', agyMain: 'flash', agySub: 'flash_lite' },
     }[budget];
 
-    const mainVal = useInherit
-      ? 'inherit-parent'
-      : isCursor
-        ? `claude-opus-5-5-${effortMap.main}-fast`
-        : `opus ${effortMap.main}`;
-    const subVal = useInherit
-      ? 'inherit-parent'
-      : isCursor
-        ? `claude-opus-5-5-${effortMap.sub}-fast`
-        : `opus ${effortMap.sub}`;
-    const panelVal = isCursor
-      ? `claude-fable-5-2-${effortMap.sub}, claude-opus-5-5-${effortMap.sub}-fast, gemini-4-neon-${effortMap.main}`
-      : `fable ${effortMap.sub}, opus ${effortMap.sub}, inherit-parent`;
-
-    const lines = [
-      ...(isCursor ? ['---', 'alwaysApply: true', '---', ''] : []),
-      `# budget: ${budget}`,
-      `code delegates: ${mainVal}`,
-      `judgment: ${mainVal}`,
-      `swarm workers: ${subVal}`,
-      `arena runners: ${panelVal}`,
-      `interrogate reviewers: ${panelVal}`,
-    ];
-
-    const mappings = isCursor
-      ? [
+    if (host === 'cursor') {
+      const mainVal = useInherit ? 'inherit-parent' : `claude-opus-5-5-${effortMap.main}-fast`;
+      const subVal = useInherit ? 'inherit-parent' : `claude-opus-5-5-${effortMap.sub}-fast`;
+      const panelVal = `claude-fable-5-2-${effortMap.sub}, claude-opus-5-5-${effortMap.sub}-fast, gemini-4-neon-${effortMap.main}`;
+      const lines = [
+        '---',
+        'alwaysApply: true',
+        '---',
+        '',
+        `# budget: ${budget}`,
+        `code delegates: ${mainVal}`,
+        `judgment: ${mainVal}`,
+        `swarm workers: ${subVal}`,
+        `arena runners: ${panelVal}`,
+        `interrogate reviewers: ${panelVal}`,
+      ];
+      return {
+        filePath: '~/.cursor/rules/pstack-models.mdc',
+        triggerCmd: '/poteto-mode',
+        text: lines.join('\n'),
+        mappings: [
           '命令入口：/poteto-mode（按 Opt+Enter 固定为 Custom Mode）',
           '子 Agent 与云端隔离：Task 工具 + environment: "cloud"',
           '内置独占能力：支持 /loop、Bugbot、Cursor Projects 与 benny',
           '未打包依赖：/deslop、control-ui、control-cli 属于 cursor-team-kit',
-        ]
-      : [
+        ],
+      };
+    }
+
+    if (host === 'claude') {
+      const mainVal = useInherit ? 'inherit-parent' : `opus ${effortMap.main}`;
+      const subVal = useInherit ? 'inherit-parent' : `opus ${effortMap.sub}`;
+      const panelVal = `fable ${effortMap.sub}, opus ${effortMap.sub}, inherit-parent`;
+      const lines = [
+        `# budget: ${budget}`,
+        `code delegates: ${mainVal}`,
+        `judgment: ${mainVal}`,
+        `swarm workers: ${subVal}`,
+        `arena runners: ${panelVal}`,
+        `interrogate reviewers: ${panelVal}`,
+      ];
+      return {
+        filePath: '~/.claude/rules/pstack-models.md',
+        triggerCmd: '/pstack:poteto-mode',
+        text: lines.join('\n'),
+        mappings: [
           '命令入口：全部带前缀，如 /pstack:poteto-mode、/pstack:setup-pstack',
           '工具与隔离映射：Task → Agent，environment: "cloud" → isolation: "worktree"',
           '模型映射：去掉 -fast 后缀并拆成 model + effort；非 Claude slug 回落会话模型',
           'Cursor 独占步骤：遇 Automations / Bugbot 配置时按表输出 Skipped in Claude Code 后继续',
-        ];
+        ],
+      };
+    }
 
-    return { filePath, cmdPrefix, text: lines.join('\n'), mappings };
+    if (host === 'agy') {
+      const mainTier = useInherit ? 'inherit' : effortMap.agyMain;
+      const subTier = useInherit ? 'inherit' : effortMap.agySub;
+      const lines = [
+        '# ~/.gemini/config/plugins/pstack/rules/AGENTS.md',
+        `# budget: ${budget} (AGY invoke_subagent 使用层级名)`,
+        `poteto-agent model tier: ${mainTier}`,
+        `helper / research subagents: ${subTier}`,
+        'read-only exploration: built-in research subagent',
+        'isolated parallel edits: /swarm (workspace: "share" or "branch")',
+        '',
+        '# 必改：agents/poteto-agent.md frontmatter',
+        `model: ${mainTier}  # 替换原版 claude-opus-5-5-xhigh-fast 以通过 agy plugin validate`,
+      ];
+      return {
+        filePath: '~/.gemini/config/plugins/pstack/rules/AGENTS.md',
+        triggerCmd: '/poteto-mode',
+        text: lines.join('\n'),
+        mappings: [
+          '安装与校验：agy plugin install <本地 pstack 目录>；把 poteto-agent.md 的 model 改为 inherit/pro 后跑 agy plugin validate',
+          '工具映射：Task → invoke_subagent / swarm，AskQuestion → ask_question，TodoList → update_steps，/loop → /schedule',
+          '隔离与模型：swarm 的 workspace: "share"/"branch" 对应独立工作副本；invoke_subagent 只传层级（inherit/flash/pro）',
+          '预算提醒：用户技能共享 20,000 token 描述预算，不用时可 agy plugin disable pstack 或用 .agents/skills.json 精选',
+        ],
+      };
+    }
+
+    const codexEffort = effortMap.main;
+    const codexSubEffort = effortMap.sub;
+    const lines = [
+      '# ~/.codex/config.toml (默认模型与推理档位)',
+      `model_reasoning_effort = "${codexEffort}"`,
+      '',
+      '# ~/.codex/agents/poteto-agent.toml (手工接入原版时需转为 TOML)',
+      'name = "poteto-agent"',
+      'description = "Delegate subagent following poteto-mode and worker.md"',
+      ...(useInherit ? ['# 省略 model 字段以继承父会话模型'] : [`model_reasoning_effort = "${codexSubEffort}"`]),
+      'developer_instructions = """',
+      'Read skills/poteto-mode/SKILL.md and worker.md in full before editing.',
+      '"""',
+    ];
+    return {
+      filePath: '~/.codex/config.toml · ~/.codex/agents/poteto-agent.toml',
+      triggerCmd: '$pstack:poteto-mode（插件版） / $poteto-mode（直装 skills）',
+      text: lines.join('\n'),
+      mappings: [
+        '安装路线：社区插件 codex plugin marketplace add Bon99yun/pstack-codex + add pstack@pstack-codex，或直装原版 skills/ 到 ~/.agents/skills/',
+        '规则与子 Agent：规则写 ~/.codex/AGENTS.md（不读 .mdc/CLAUDE.md），自定义子 Agent 用 ~/.codex/agents/*.toml 声明',
+        '盲审与隔离边界：原生仅 OpenAI 模型（跨厂商盲审受限）；隔离用 git worktree 或启动器，只读配合 read-only 沙箱',
+        '独占能力降级：无 /loop、Bugbot、benny；PR 用 gh CLI，非交互批处理用 codex exec',
+      ],
+    };
   }, [host, budget, useInherit]);
 
   const copyConfig = () => {
@@ -199,9 +262,9 @@ export function SetupSandboxLab() {
         <span className="lab-kicker">交互实验 03 · 宿主与模型预算配置沙盒</span>
         <span className="lab-tag">Harness</span>
       </div>
-      <h3 className="lab-title">切换宿主与推理预算，看规则文件怎么变</h3>
+      <h3 className="lab-title">切换四大宿主与推理预算，看配置文件怎么变</h3>
       <p className="lab-desc">
-        对比 Cursor 与 Claude Code 的规则路径、模型写法及功能降级，确认 `auto / inherit-parent` 如何省略 model 字段。
+        对比 Cursor、Claude Code、Antigravity（AGY）与 OpenAI Codex 的规则路径、子 Agent 声明与能力降级，确认 <code>auto / inherit-parent</code> 如何继承父会话模型。
       </p>
 
       <div className="seg-row" role="tablist" aria-label="选择宿主环境">
@@ -210,6 +273,12 @@ export function SetupSandboxLab() {
         </button>
         <button type="button" role="tab" aria-selected={host === 'claude'} className={`seg-btn${host === 'claude' ? ' is-active' : ''}`} onClick={() => setHost('claude')}>
           Claude Code
+        </button>
+        <button type="button" role="tab" aria-selected={host === 'agy'} className={`seg-btn${host === 'agy' ? ' is-active' : ''}`} onClick={() => setHost('agy')}>
+          Antigravity (AGY)
+        </button>
+        <button type="button" role="tab" aria-selected={host === 'codex'} className={`seg-btn${host === 'codex' ? ' is-active' : ''}`} onClick={() => setHost('codex')}>
+          OpenAI Codex
         </button>
       </div>
 
@@ -239,7 +308,7 @@ export function SetupSandboxLab() {
         <div className="clinic-result">
           <div className="clinic-row">
             <span className="mini-label">日常触发命令</span>
-            <code>{config.cmdPrefix}poteto-mode</code>
+            <code>{config.triggerCmd}</code>
           </div>
           <ul className="lab-bullet-list">
             {config.mappings.map((m, i) => (

@@ -122,6 +122,11 @@ test.describe('后厨之艺 · pstack 交互式读本（全书 12 章）', () =>
     await expect(page.locator('dialog.source-dialog')).toHaveAttribute('open', '');
     await page.getByRole('button', { name: '关闭原文对话框' }).click();
     await expect(page.locator('dialog.source-dialog')).not.toHaveAttribute('open', '');
+
+    // Verify Chapter 03 (4-host sandbox & 5-col comparison table) has zero horizontal overflow on 390px mobile
+    await page.goto('/#/ch03-setup-harness');
+    const ch03Overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(ch03Overflow).toBe(false);
   });
 
   test('Phase 2 chapters render full prose, interactive labs, new banners, and zero axe violations', async ({ page }) => {
@@ -134,10 +139,16 @@ test.describe('后厨之艺 · pstack 交互式读本（全书 12 章）', () =>
     await page.getByRole('button', { name: /架构隐藏导出/ }).click();
     await expect(page.locator('.lab-verdict')).toContainText('最高杠杆');
 
-    // Chapter 03: Setup Sandbox Lab (Cursor <-> Claude Code)
+    // Chapter 03: Setup Sandbox Lab (Cursor / Claude Code / AGY / Codex)
     await page.goto('/#/ch03-setup-harness');
     await page.getByRole('tab', { name: 'Claude Code' }).click();
     await expect(page.locator('.lab-card .prompt-preview-head')).toContainText('~/.claude/rules/pstack-models.md');
+    await page.getByRole('tab', { name: 'Antigravity (AGY)' }).click();
+    await expect(page.locator('.lab-card .prompt-preview-head')).toContainText('~/.gemini/config/plugins/pstack/rules/AGENTS.md');
+    await expect(page.locator('.lab-card .prompt-code')).toContainText('agy plugin validate');
+    await page.getByRole('tab', { name: 'OpenAI Codex' }).click();
+    await expect(page.locator('.lab-card .prompt-preview-head')).toContainText('~/.codex/config.toml');
+    await expect(page.locator('.lab-card .clinic-row code')).toContainText('$pstack:poteto-mode');
 
     // Chapter 07: Comment Sicko Lab
     await page.goto('/#/ch07-build-anti-slop');

@@ -13,7 +13,7 @@ const LAYERS = [
     icon: 'terminal',
     tag: 'Layer 1 · 入口与适配层',
     title: '一个前门管全部：/poteto-mode',
-    desc: '你不需要背 60 个技能名。配好 /setup-pstack 预算后，日常只需 /poteto-mode 写明目标和验收条件，支持 Cursor（现已更名为 Grok Build）与 Claude Code。',
+    desc: '你不需要背 60 个技能名。配好 /setup-pstack 预算后，日常只需 /poteto-mode 写明目标和验收条件，支持 Cursor（现已更名为 Grok Build）、Claude Code，并附 Antigravity（AGY）与 Codex 适配指南。',
     chips: ['/poteto-mode', '/setup-pstack', '/poteto-help', 'claude-code.md'],
     target: 'ch04-poteto-mode',
   },
@@ -51,7 +51,7 @@ const ROUTES = [
     id: 'fast',
     icon: 'flame',
     title: '急着上手（15 分钟）',
-    desc: '先看本页 5 分钟速览 → 第 03 章装进 Cursor/Claude Code → 第 04 章学写清晰的目标 Prompt → 用 Cmd+K 图谱按需查技能。',
+    desc: '先看本页 5 分钟速览 → 第 03 章装进 Cursor / Claude Code / AGY / Codex → 第 04 章学写清晰的目标 Prompt → 用 Cmd+K 图谱按需查技能。',
     startId: 'ch04-poteto-mode',
   },
   {

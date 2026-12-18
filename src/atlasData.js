@@ -174,7 +174,7 @@ export const SCENARIO_FINDER = [
   { id: 'sc-repeat-err', label: '团队里 AI 反复犯错，或 AGENTS.md/规则越写越肥', route: '/correct + /no-prose + Poteto Pyramid', chapterId: 'ch02-gardener-pyramid', prompt: '/correct scan our recent reverts and review threads, group repeated agent mistakes, and fix them at the highest structural level.' },
   { id: 'sc-no-prose', label: '仓库里塞满了几十 KB 的 AGENTS.md 和旧规则，想砍掉无效散文', route: '/no-prose + 3-arm blinded ablation', chapterId: 'ch12-make-it-yours', prompt: '/no-prose audit AGENTS.md, CLAUDE.md, and .cursor/rules; turn enforceable rules into lints or tests, then ablate any surviving prose.' },
   { id: 'sc-overnight', label: '准备睡觉，想把一大波清晰迁移交给 Agent 通宵跑', route: 'autonomous-run + /figure-it-out + /show-me-your-work', chapterId: 'ch10-overnight-loops', prompt: '/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree. done means zero old callers and all fixtures pass. keep a decision log. if stuck, stop and explain why.' },
-  { id: 'sc-setup', label: '刚装好 pstack，不知道怎么配模型或如何在 Claude Code 用', route: '/setup-pstack + /poteto-help + claude-code.md', chapterId: 'ch03-setup-harness', prompt: '/setup-pstack' },
+  { id: 'sc-setup', label: '刚装好 pstack，不知道怎么配模型，或如何在 Claude Code / AGY / Codex 中使用', route: '/setup-pstack + /poteto-help + 跨宿主适配表', chapterId: 'ch03-setup-harness', prompt: '/setup-pstack' },
 ];
 
 export const GLOSSARY = [
@@ -199,7 +199,7 @@ export const GLOSSARY = [
   { term: 'Fresh Subagents', zh: '默认新开子 Agent', category: '执行机制', chapterId: 'ch04-poteto-mode', def: '返工、重试或处理队列下一项时，优先新开干净上下文的 Subagent（附原始 Brief 和前次报告），避免在被错误尝试污染的对话里反复 Resume。' },
   { term: 'Playbook', zh: '任务剧本', category: '执行机制', chapterId: 'ch04-poteto-mode', def: 'pstack 内置的 22 套标准作业流程（如 bug-fix、refactoring、shipping、hillclimb）。用户无需背诵，/poteto-mode 会按目标自动匹配并写入 Todo。' },
   { term: 'Non-negotiables', zh: '非妥协触发律', category: '执行机制', chapterId: 'ch04-poteto-mode', def: 'poteto-mode/SKILL.md 顶部的硬触发规则：如首条回复复述目标、启动子 Agent 先读 worker.md、写任何文本都过 unslop、测数字必过 benchmark-checklist。' },
-  { term: 'Harness', zh: 'Agent 适配层 / 控具', category: '执行机制', chapterId: 'ch03-setup-harness', def: '把 Skill 流程、模型映射、工具权限、工作树隔离和验证门禁装配到特定宿主（Cursor / Claude Code）中的外围工程框架；广义上也延伸至编程语言本身（Language as Agent Harness）。' },
+  { term: 'Harness', zh: 'Agent 适配层 / 控具', category: '执行机制', chapterId: 'ch03-setup-harness', def: '把 Skill 流程、模型映射、工具权限、工作树隔离和验证门禁装配到特定宿主（Cursor / Claude Code / AGY / Codex）中的外围工程框架；广义上也延伸至编程语言本身（Language as Agent Harness）。' },
   { term: 'Custom Mode', zh: 'Cursor 自定义模式固定', category: '工具技巧', chapterId: 'ch03-setup-harness', def: '在 Cursor 输入 /poteto-mode 自动补全时按 Opt + Enter，把该 Skill 固定为当前会话模式，让模型每一轮都能收到提醒，不会聊久了就忘。' },
   { term: 'Worktree', zh: 'Git 独立工作树', category: '并发隔离', chapterId: 'ch10-overnight-loops', def: '用 git worktree 为每个并行或过夜 Agent 分配独立工作目录与分支，遵循“先隔离共享状态，再谈加锁”，避免多路改动互相覆盖。' },
   { term: 'Arena', zh: '多模型竞技场', category: '设计机制', chapterId: 'ch06-code-as-design', def: '/arena 技能：把同一问题发给多个不同厂商模型并行解题，盲审打分选出最佳主干，再把落选方案里最强的局部设计嫁接（Graft）进来。' },
